@@ -1,0 +1,118 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-*: initial; /* turn off Tailwind's default palette */
+
+  --color-white: #ffffff;
+  --color-primary: #1a53db;
+  --color-primary-soft: #eef3ff;
+  --color-navy: #0a1a3f;
+  --color-ink: #0b1c30;
+  --color-body: #434655;
+  --color-muted: #64748b;
+  --color-border: #e2e8f0;
+  --color-surface: #f8fafc;
+  --color-danger: #dc2626;
+  --color-danger-soft: #fef2f2;
+  --color-success: #059669;
+  --color-success-soft: #ecfdf5;
+  --color-accent: #6ffbbe;
+  --color-canvas: #f4f6fb;
+  --color-warning: #b45309;
+  --color-warning-soft: #fff7e6;
+  --color-violet-soft: #f3e8ff; /* agency Quotes stat tile only */
+
+  /* WhatsApp buttons and chat previews only */
+  --color-whatsapp: #25d366;
+  --color-whatsapp-dark: #075e54;
+  --color-whatsapp-chat: #f0ebe0;
+  --color-whatsapp-bubble: #d9fcd4;
+
+  /* Brand gradients only (logo mark, brand panel) */
+  --color-sky: #1a99ff;
+  --color-cobalt: #0f338c;
+
+  --font-sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
+
+  --text-h1: 2.125rem;
+  --text-h1--line-height: 1.2;
+  --text-h1--letter-spacing: -0.85px;
+  --text-h1--font-weight: 800;
+
+  --text-base: 1rem;
+  --text-base--line-height: 1.55;
+
+  --text-label: 0.8125rem;
+  --text-label--line-height: 1.4;
+  --text-label--font-weight: 600;
+
+  --text-control: 0.9375rem;
+  --text-control--line-height: 1.4;
+
+  --text-display: 3rem;
+  --text-display--line-height: 1.12;
+  --text-display--letter-spacing: -1.2px;
+  --text-display--font-weight: 800;
+
+  --text-hero: 3.625rem;
+  --text-hero--line-height: 1.12;
+  --text-hero--letter-spacing: -1.45px;
+  --text-hero--font-weight: 800;
+
+  --text-headline: 2.75rem;
+  --text-headline--line-height: 1.15;
+  --text-headline--letter-spacing: -1.1px;
+  --text-headline--font-weight: 800;
+
+  --text-title: 2.5rem;
+  --text-title--line-height: 1.18;
+  --text-title--letter-spacing: -1px;
+  --text-title--font-weight: 800;
+
+  --text-lead: 1.0625rem;
+  --text-lead--line-height: 1.55;
+
+  --text-logo: 1.375rem;
+  --text-logo--line-height: 1;
+  --text-logo--letter-spacing: -0.44px;
+  --text-logo--font-weight: 800;
+
+  --text-eyebrow: 0.6875rem;
+  --text-eyebrow--line-height: 1.4;
+  --text-eyebrow--letter-spacing: 0.88px;
+  --text-eyebrow--font-weight: 600;
+
+  --text-overline: 0.71875rem;
+  --text-overline--line-height: 1.4;
+  --text-overline--letter-spacing: 0.6px;
+  --text-overline--font-weight: 700;
+
+  --text-sm: 0.875rem;
+
+  --text-footer: 0.78125rem;
+
+  --spacing: 0.25rem;
+  /* Not in the Figma spec yet. */
+  --spacing-gutter: 1rem;
+  --spacing-section: 4rem;
+
+  --radius-*: initial; /* turn off Tailwind's default radius scale */
+  --radius-xs: 6px;
+  --radius-sm: 10px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 20px;
+  --radius-full: 9999px;
+
+  --shadow-button: 0 8px 10px rgb(26 84 219 / 0.25);
+}
+
+@layer base {
+  body {
+    @apply bg-white font-sans text-base text-body antialiased;
+  }
+
+  h1 {
+    @apply text-h1 text-ink;
+  }
+}
