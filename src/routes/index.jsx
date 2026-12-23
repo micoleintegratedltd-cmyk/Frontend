@@ -4,15 +4,18 @@ import SuspenseOutlet from '@/components/layout/SuspenseOutlet';
 import {
   AcceptTermsPage,
   AccountVerifiedPage,
+  CategoriesPage,
+  ChatPage,
   CheckInboxPage,
   ComingSoonPage,
   ForgotPasswordPage,
   GoogleSignupPage,
-  HomePage,
+  LandingPage,
   LegalPage,
   LoginPage,
   NotFoundPage,
   PasswordUpdatedPage,
+  ProvidersPage,
   ResetLinkExpiredPage,
   ResetPasswordPage,
   SignupDetailsPage,
@@ -39,7 +42,10 @@ export const router = createBrowserRouter([
   {
     element: <SuspenseOutlet />,
     children: [
-      { path: ROUTES.home, element: <HomePage /> },
+      { path: ROUTES.home, element: <LandingPage /> },
+      { path: ROUTES.categories, element: <CategoriesPage /> },
+      { path: ROUTES.providers, element: <ProvidersPage /> },
+      { path: ROUTES.chat, element: <ChatPage /> },
 
       { path: ROUTES.welcome, element: <WelcomePage /> },
       { path: ROUTES.login, element: <LoginPage /> },

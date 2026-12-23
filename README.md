@@ -88,6 +88,7 @@ always come from `src/mocks/appConfig.json`.
 | `auth`    | Log in, two-step code, sign up, Google, reset password | Add `legal` too, so accepting the terms is recorded                        |
 | `legal`   | Accepting the terms after sign-up                      | The Terms and Privacy pages always show the text in `src/mocks/legal.json` |
 | `support` | Contact support                                        | `POST /support/messages`                                                   |
+| `landing` | Explore categories (`/categories`)                     | The rest of the landing pages always use `src/mocks/landing.json`          |
 
 ### Mock log-ins and triggers (`src/mocks/auth.json`)
 

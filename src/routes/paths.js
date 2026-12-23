@@ -1,5 +1,8 @@
 export const ROUTES = {
   home: '/',
+  howItWorks: '/#how-it-works',
+  categories: '/categories',
+  providers: '/providers',
   chat: '/chat',
 
   welcome: '/welcome',

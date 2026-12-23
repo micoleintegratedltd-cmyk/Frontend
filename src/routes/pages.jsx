@@ -2,7 +2,10 @@ import { lazy } from 'react';
 
 // Lazy-loaded so each route downloads only its own code.
 
-export const HomePage = lazy(() => import('@/pages/shared/HomePage'));
+export const LandingPage = lazy(() => import('@/pages/shared/LandingPage'));
+export const CategoriesPage = lazy(() => import('@/pages/shared/CategoriesPage'));
+export const ProvidersPage = lazy(() => import('@/pages/shared/ProvidersPage'));
+export const ChatPage = lazy(() => import('@/pages/shared/ChatPage'));
 export const ComingSoonPage = lazy(() => import('@/pages/shared/ComingSoonPage'));
 export const NotFoundPage = lazy(() => import('@/pages/shared/NotFoundPage'));
 
