@@ -13,7 +13,7 @@ export function setTokens({ accessToken, refreshToken }) {
   if (refreshToken) localStorage.setItem(REFRESH_KEY, refreshToken);
 }
 
-const ROLE_VALUES = ['client', 'artisan', 'sme', 'agency', 'vendor', 'field_verifier'];
+const ROLE_VALUES = ['client', 'artisan', 'sme', 'agency', 'staff', 'vendor', 'field_verifier'];
 
 /** Sessions saved before roles were stored count as customers. */
 export function getRole() {

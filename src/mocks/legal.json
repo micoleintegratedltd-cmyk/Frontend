@@ -1,0 +1,38 @@
+{
+  "_comment": "The Privacy Policy text is placeholder copy: replace it with the approved legal text.",
+  "updated": "1 November 2026",
+  "terms": {
+    "title": "Terms of Service",
+    "sections": [
+      {
+        "heading": "1. Using AskMico",
+        "body": "AskMico connects clients, SMEs and agencies with verified artisans and vendors. Field verifiers check identities and completed work. You must be 18 or older and give accurate details when you sign up."
+      },
+      {
+        "heading": "2. SafeDeal payments",
+        "body": "Payments from clients and businesses are held in escrow and released to the artisan, agency or vendor when each agreed milestone is completed."
+      },
+      {
+        "heading": "3. Your data",
+        "body": "We use your details to verify your identity, match you with the right jobs, services or orders, and keep the marketplace safe. We never sell your data."
+      }
+    ]
+  },
+  "privacy": {
+    "title": "Privacy Policy",
+    "sections": [
+      {
+        "heading": "1. What we collect",
+        "body": "Your name, email address, phone number and role, the ID you upload for verification, and details of the jobs, quotes, orders and payments you make on AskMico."
+      },
+      {
+        "heading": "2. How we use it",
+        "body": "To verify your identity, match you with the right jobs, services or orders, process SafeDeal payments and keep the marketplace safe. We never sell your data."
+      },
+      {
+        "heading": "3. Your choices",
+        "body": "You can update your details, turn off marketing messages or ask us to delete your account at any time from your settings or by contacting support."
+      }
+    ]
+  }
+}
