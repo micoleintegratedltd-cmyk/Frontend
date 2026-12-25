@@ -9,9 +9,11 @@ export default function Modal({
   title,
   description,
   centered = false,
+  placement = 'center',
   className,
   children,
 }) {
+  const side = placement === 'right';
   const ref = useRef(null);
   const titleId = useId();
 
@@ -27,11 +29,15 @@ export default function Modal({
       aria-labelledby={titleId}
       onClose={onClose}
       onClick={(event) => event.target === event.currentTarget && onClose()}
-      className="m-auto w-full max-w-135 bg-transparent p-5 backdrop:bg-ink/50"
+      className={cn(
+        'w-full bg-transparent backdrop:bg-ink/50',
+        side ? 'my-0 mr-0 ml-auto h-full max-h-none max-w-140 p-0' : 'm-auto max-w-150 p-5',
+      )}
     >
       <div
         className={cn(
-          'relative flex flex-col gap-5 rounded-xl bg-white p-6 shadow-xl sm:p-7',
+          'relative flex flex-col gap-5 bg-white p-6 shadow-xl sm:p-7',
+          side ? 'min-h-full' : 'rounded-xl',
           className,
         )}
       >

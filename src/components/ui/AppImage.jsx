@@ -2,15 +2,16 @@ import { useState } from 'react';
 import { ImageOff } from 'lucide-react';
 import { cn } from '@/utils/cn';
 
-/** Backend image with loading and error placeholders; size it with `className`. */
-export default function AppImage({ src, alt = '', className, imgClassName, ...props }) {
+/** Backend image with loading and error placeholders; `fallback` replaces the error icon. */
+export default function AppImage({ src, alt = '', className, imgClassName, fallback, ...props }) {
   // Status is stored per URL, so a new `src` automatically starts as "loading".
   const [loaded, setLoaded] = useState({ src: null, status: 'loading' });
   const status = !src ? 'error' : loaded.src === src ? loaded.status : 'loading';
 
   return (
     <div className={cn('relative overflow-hidden bg-surface', className)}>
-      {status !== 'loaded' && (
+      {status === 'error' && fallback}
+      {status !== 'loaded' && !(status === 'error' && fallback) && (
         <div
           className={cn(
             'absolute inset-0 flex items-center justify-center text-muted',

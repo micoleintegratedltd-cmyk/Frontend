@@ -28,3 +28,16 @@ export async function acceptLegalDocuments({ opened = {}, marketingOptIn = false
   });
   return data;
 }
+
+export async function getLegalStatus() {
+  if (USE_MOCKS) return mockResponse({ accepted: false, marketingOptIn: false });
+
+  const { data } = await api.get('/legal/status');
+  const accepted = (kind) => data.documents.some((doc) => doc.kind === kind && doc.accepted);
+  return {
+    accepted: data.allRequiredAccepted,
+    termsPrivacy: accepted('terms_of_service') && accepted('privacy_policy'),
+    escrow: accepted('escrow_payments'),
+    marketingOptIn: data.marketingOptIn,
+  };
+}

@@ -7,7 +7,7 @@ export default function Chip({ selected = false, className, children, ...props }
       type="button"
       aria-pressed={selected}
       className={cn(
-        'inline-flex h-9.5 shrink-0 cursor-pointer items-center gap-1.5 rounded-full border px-4 text-control whitespace-nowrap transition-colors',
+        'inline-flex min-h-9.5 max-w-full shrink-0 cursor-pointer items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-sm transition-colors',
         'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary',
         selected
           ? 'border-primary bg-primary-soft text-primary'
@@ -16,7 +16,7 @@ export default function Chip({ selected = false, className, children, ...props }
       )}
       {...props}
     >
-      {selected && <CircleCheck className="size-4" aria-hidden="true" />}
+      {selected && <CircleCheck className="size-4 shrink-0" aria-hidden="true" />}
       {children}
     </button>
   );

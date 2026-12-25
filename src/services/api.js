@@ -13,12 +13,28 @@ const LIVE_SERVICES = new Set(
 // Services listed in VITE_LIVE_SERVICES use the real API even when mocks are on.
 export const isMocked = (service) => USE_MOCKS && !LIVE_SERVICES.has(service);
 
-const BASE_URL = import.meta.env.VITE_API_BASE_URL || '/api/v1';
+// Endpoints are under /api/v1; in development the proxy is used when it is set (CORS).
+const withApiPath = (url) =>
+  url.replace(/\/+$/, '').endsWith('/api/v1') ? url : `${url.replace(/\/+$/, '')}/api/v1`;
+const BASE_URL =
+  import.meta.env.DEV && import.meta.env.VITE_API_PROXY_TARGET
+    ? '/api/v1'
+    : withApiPath(import.meta.env.VITE_API_BASE_URL || '');
+
+/** The live socket's URL (`path` from GET /config), on the API's host or the dev proxy. */
+export function liveSocketUrl(path) {
+  const base = BASE_URL.startsWith('http') ? BASE_URL : window.location.origin;
+  const url = new URL(path, base);
+  url.protocol = url.protocol === 'https:' ? 'wss:' : 'ws:';
+  return url.toString();
+}
 
 export const api = axios.create({
   baseURL: BASE_URL,
   timeout: 15000,
   headers: { Accept: 'application/json' },
+  // Lists go as repeated keys: ids=a&ids=b.
+  paramsSerializer: { indexes: null },
 });
 
 api.interceptors.request.use((config) => {
@@ -40,6 +56,7 @@ const MESSAGES = {
   server_error: 'Something went wrong on our side. Please try again.',
 };
 
+/** Adds status, code, field errors, request and response body for the console. */
 export function toApiError(error) {
   if (error.isApiError) return error;
   const response = error.response;
@@ -58,6 +75,8 @@ export function toApiError(error) {
   const retryAfter = Number(response?.headers?.['retry-after']);
   apiError.retryAfter = Number.isFinite(retryAfter) ? retryAfter : null;
   apiError.data = { ...problem, code: code ?? null };
+  apiError.request = { method: error.config?.method?.toUpperCase(), url: error.config?.url };
+  apiError.body = response?.data ?? null;
   return apiError;
 }
 
@@ -72,7 +91,8 @@ const NO_REFRESH = [
 
 let refreshing = null; // one refresh at a time; other requests wait for it
 
-function refreshTokens() {
+/** The live socket re-authenticates on `askmico:tokens`. */
+export function refreshTokens() {
   if (!refreshing) {
     const refreshToken = getRefreshToken();
     refreshing = (
@@ -83,6 +103,7 @@ function refreshTokens() {
       .then(({ data: body }) => {
         const session = body.data;
         setTokens(session);
+        window.dispatchEvent(new Event('askmico:tokens'));
         return session.accessToken;
       })
       .finally(() => {
@@ -92,7 +113,7 @@ function refreshTokens() {
   return refreshing;
 }
 
-function endSession() {
+export function endSession() {
   clearToken();
   sessionStorage.clear();
   window.dispatchEvent(new Event('askmico:session-ended'));
@@ -102,7 +123,11 @@ function endSession() {
 api.interceptors.response.use(
   (response) => {
     const body = response.data;
-    if (body && typeof body === 'object' && 'data' in body) response.data = body.data;
+    if (body && typeof body === 'object' && 'data' in body) {
+      const { data, ...meta } = body;
+      response.data = data;
+      response.meta = meta; // e.g. nextBefore, unread
+    }
     return response;
   },
   async (error) => {
@@ -127,13 +152,15 @@ api.interceptors.response.use(
 
 /** Cursor paging: pass the returned `before` to load older items. */
 export async function getPage(url, { before, after, limit = 20, params } = {}) {
-  const { data } = await api.get(url, { params: { ...params, before, after, limit } });
+  const { data, meta = {} } = await api.get(url, { params: { ...params, before, after, limit } });
   const items = Array.isArray(data) ? data : (data?.items ?? []);
+  const next = 'nextBefore' in meta ? meta.nextBefore : (items.at(-1)?.id ?? null);
   return {
     items,
-    before: items.at(-1)?.id ?? null,
+    meta,
+    before: next,
     after: items[0]?.id ?? null,
-    hasMore: items.length === limit,
+    hasMore: 'nextBefore' in meta ? Boolean(meta.nextBefore) : items.length === limit,
   };
 }
 

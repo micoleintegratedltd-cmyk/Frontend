@@ -21,7 +21,7 @@ function Marker({ number, status }) {
   );
 }
 
-export default function Timeline({ steps, className }) {
+export default function Timeline({ steps, divided = false, className }) {
   return (
     <ol className={cn('flex flex-col', className)}>
       {steps.map((step, index) => {
@@ -30,11 +30,11 @@ export default function Timeline({ steps, className }) {
           <li
             key={step.title}
             aria-current={step.status === 'current' ? 'step' : undefined}
-            className="flex gap-3.5"
+            className={cn('flex gap-3.5', divided && 'items-center')}
           >
             <span className="flex flex-col items-center">
               <Marker number={index + 1} status={step.status} />
-              {!last && (
+              {!last && !divided && (
                 <span
                   aria-hidden="true"
                   className={cn(
@@ -44,7 +44,13 @@ export default function Timeline({ steps, className }) {
                 />
               )}
             </span>
-            <div className={cn('flex min-w-0 flex-col gap-0.5', !last && 'pb-5')}>
+            <div
+              className={cn(
+                'flex min-w-0 flex-col gap-0.5',
+                divided ? 'flex-1 py-3' : !last && 'pb-5',
+                divided && !last && 'border-b border-border',
+              )}
+            >
               <span className="flex flex-wrap items-center gap-2">
                 <span
                   className={cn(

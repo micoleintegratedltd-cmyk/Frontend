@@ -4,7 +4,7 @@ import { Link } from 'react-router';
 import SectionHeading from '@/components/landing/SectionHeading';
 import PublicLayout from '@/components/layout/PublicLayout';
 import ProviderCard from '@/components/marketplace/ProviderCard';
-import { Alert, Button, Chip, Spinner } from '@/components/ui';
+import { Button, Chip, LoadError, Spinner } from '@/components/ui';
 import { useServiceData } from '@/hooks/useServiceData';
 import { ROUTES } from '@/routes/paths';
 import { getFeaturedProviders } from '@/services/landingService';
@@ -69,11 +69,7 @@ export default function ProvidersPage() {
           </Chip>
         </div>
 
-        {error && (
-          <Alert variant="danger" title="We couldn’t load providers">
-            {error.message}
-          </Alert>
-        )}
+        {error && <LoadError title="We couldn’t load providers" error={error} />}
         {!data && !error && (
           <div className="flex justify-center py-20 text-primary">
             <Spinner size="lg" />

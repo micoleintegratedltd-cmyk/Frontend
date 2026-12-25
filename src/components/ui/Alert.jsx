@@ -1,4 +1,4 @@
-import { CircleAlert, CircleCheck, Clock, ShieldCheck } from 'lucide-react';
+import { CircleAlert, CircleCheck, Clock, RotateCw, ShieldCheck } from 'lucide-react';
 import { cn } from '@/utils/cn';
 
 const VARIANTS = {
@@ -6,9 +6,19 @@ const VARIANTS = {
   danger: { box: 'bg-danger-soft', accent: 'text-danger', Icon: CircleAlert },
   warning: { box: 'bg-warning-soft', accent: 'text-warning', Icon: Clock },
   info: { box: 'bg-primary-soft', accent: 'text-primary', Icon: ShieldCheck },
+  violet: { box: 'bg-violet-soft', accent: 'text-violet', Icon: RotateCw },
 };
 
-export default function Alert({ variant = 'info', title, icon, action, className, children }) {
+/** `tinted` colours the text too (one-line notices); `action` sits at the top right. */
+export default function Alert({
+  variant = 'info',
+  title,
+  icon,
+  action,
+  tinted = false,
+  className,
+  children,
+}) {
   const { box, accent, Icon } = VARIANTS[variant];
 
   return (
@@ -20,7 +30,7 @@ export default function Alert({ variant = 'info', title, icon, action, className
 
       <div className="flex min-w-0 flex-1 flex-col gap-1">
         {title && <p className={cn('text-control font-semibold', accent)}>{title}</p>}
-        {children && <div className="text-sm text-body">{children}</div>}
+        {children && <div className={cn('text-sm', tinted ? accent : 'text-body')}>{children}</div>}
       </div>
       {action && <div className="shrink-0">{action}</div>}
     </div>

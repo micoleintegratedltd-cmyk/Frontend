@@ -7,6 +7,7 @@ export default function ChoiceCard({
   description,
   checked = false,
   dotSide = 'left',
+  iconTile = false,
   className,
   ...props
 }) {
@@ -15,6 +16,7 @@ export default function ChoiceCard({
       className={cn(
         'flex cursor-pointer items-center gap-4 rounded-md border px-4.5 py-4 transition-colors',
         'has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-primary',
+        'has-disabled:cursor-not-allowed has-disabled:opacity-60',
         checked
           ? 'border-primary bg-primary-soft'
           : 'border-border bg-white hover:border-primary/40',
@@ -31,7 +33,14 @@ export default function ChoiceCard({
         )}
       />
       {icon && (
-        <span className={cn('flex shrink-0 *:size-5', checked ? 'text-primary' : 'text-muted')}>
+        <span
+          className={cn(
+            'flex shrink-0 items-center justify-center *:size-5',
+            checked ? 'text-primary' : 'text-muted',
+            iconTile && 'size-9 rounded-sm',
+            iconTile && (checked ? 'bg-white' : 'bg-surface'),
+          )}
+        >
           {icon}
         </span>
       )}

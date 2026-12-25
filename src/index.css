@@ -20,7 +20,8 @@
   --color-canvas: #f4f6fb;
   --color-warning: #b45309;
   --color-warning-soft: #fff7e6;
-  --color-violet-soft: #f3e8ff; /* agency Quotes stat tile only */
+  --color-violet-soft: #f3e8ff; /* agency Quotes tile, "Revised" pill */
+  --color-violet: #7c3aed; /* "Revised" pill and banner text */
 
   /* WhatsApp buttons and chat previews only */
   --color-whatsapp: #25d366;
@@ -68,6 +69,11 @@
   --text-title--line-height: 1.18;
   --text-title--letter-spacing: -1px;
   --text-title--font-weight: 800;
+
+  --text-result: 1.625rem;
+  --text-result--line-height: 1.25;
+  --text-result--letter-spacing: -0.52px;
+  --text-result--font-weight: 800;
 
   --text-lead: 1.0625rem;
   --text-lead--line-height: 1.55;

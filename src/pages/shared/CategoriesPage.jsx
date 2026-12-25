@@ -3,7 +3,7 @@ import { Link, useNavigate, useSearchParams } from 'react-router';
 import exploreImage from '@/assets/images/landing/explore-services-handshake.jpg';
 import SearchBar from '@/components/landing/SearchBar';
 import PublicLayout from '@/components/layout/PublicLayout';
-import { Alert, AppImage, Button, Chip, Spinner } from '@/components/ui';
+import { AppImage, Button, Chip, LoadError, Spinner } from '@/components/ui';
 import { useServiceData } from '@/hooks/useServiceData';
 import { ROUTES } from '@/routes/paths';
 import { getCategories } from '@/services/landingService';
@@ -92,11 +92,7 @@ export default function CategoriesPage() {
           </div>
         )}
 
-        {error && (
-          <Alert variant="danger" title="We couldn’t load categories">
-            {error.message}
-          </Alert>
-        )}
+        {error && <LoadError title="We couldn’t load categories" error={error} />}
         {!data && !error && (
           <div className="flex justify-center py-20 text-primary">
             <Spinner size="lg" />
