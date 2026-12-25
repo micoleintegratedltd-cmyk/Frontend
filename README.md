@@ -25,12 +25,12 @@ npm run format:check  # Prettier (checks only)
 
 ## Settings (`.env`)
 
-| Variable                | Default                 | What it does                                                                                 |
-| ----------------------- | ----------------------- | -------------------------------------------------------------------------------------------- |
-| `VITE_API_BASE_URL`     | `/api/v1`               | Base path for API calls.                                                                     |
-| `VITE_API_PROXY_TARGET` | `http://localhost:4000` | In development Vite forwards `/api` here, because the API only accepts its own origin.       |
-| `VITE_USE_MOCKS`        | `true`                  | `true`: services return sample data from `src/mocks`. `false`: every service calls the API.  |
-| `VITE_LIVE_SERVICES`    | (empty)                 | With mocks on, services listed here (comma-separated, e.g. `auth`) call the real API anyway. |
+| Variable                | Default                 | What it does                                                                                                                      |
+| ----------------------- | ----------------------- | --------------------------------------------------------------------------------------------------------------------------------- |
+| `VITE_API_BASE_URL`     | `/api/v1`               | Base path for API calls.                                                                                                          |
+| `VITE_API_PROXY_TARGET` | `http://localhost:4000` | In development Vite forwards `/api` here, because the API only accepts its own origin.                                            |
+| `VITE_USE_MOCKS`        | `true`                  | `true`: services return sample data from `src/mocks`. `false`: every service calls the API.                                       |
+| `VITE_LIVE_SERVICES`    | (empty)                 | With mocks on, services listed here (comma-separated, e.g. `auth`) call the real API anyway. See [Live services](#live-services). |
 
 Restart `npm run dev` after changing `.env`.
 
@@ -76,8 +76,29 @@ export async function getExample() {
 | `withMockDates(data)`               | Mock JSON writes dates relative to today (`"today+2"`, `"today-1T08:00"`, `"now-10m"`) so they never go stale. |
 | `getMockState()` / `setMockState()` | Small state that survives reloads (`askmico_mock_state` in localStorage). Delete the key to start again.       |
 
-App settings (app name, logo URL, WhatsApp number) load once through `configService` and are
-shared with `useAppConfig()`. They are mocked from `src/mocks/appConfig.json`.
+App settings load once through `configService` (`GET /config`) and are shared with
+`useAppConfig()`. The app name, logo URL and WhatsApp number aren't in `GET /config` yet, so they
+always come from `src/mocks/appConfig.json`.
+
+### Live services
+
+| Name      | Screens                                                | Notes                                                                      |
+| --------- | ------------------------------------------------------ | -------------------------------------------------------------------------- |
+| `config`  | Every page (Google client id)                          | `GET /config`                                                              |
+| `auth`    | Log in, two-step code, sign up, Google, reset password | Add `legal` too, so accepting the terms is recorded                        |
+| `legal`   | Accepting the terms after sign-up                      | The Terms and Privacy pages always show the text in `src/mocks/legal.json` |
+| `support` | Contact support                                        | `POST /support/messages`                                                   |
+| `landing` | Explore categories (`/categories`)                     | The rest of the landing pages always use `src/mocks/landing.json`          |
+
+### Mock log-ins and triggers (`src/mocks/auth.json`)
+
+- Log in with any password. `customer@test.com`, `artisan@test.com`, `sme@test.com`,
+  `agency@test.com` and `staff@test.com` open that role's app; any other email opens the app of the
+  account type picked in the form.
+- `new@test.com` with the Client account type logs in as a new customer (goes to onboarding).
+- `wrong@test.com` gets "Incorrect email or password" and counts down the attempts left.
+- Sign-up with `taken@test.com` says the email is taken; the code `000000` is always wrong.
+- `/reset-password?token=expired` shows the expired-link screen.
 
 ## Design system
 

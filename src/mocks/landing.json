@@ -1,0 +1,336 @@
+{
+  "home": {
+    "verifiedCount": "12,000+ verified artisans and businesses in Lagos",
+    "defaultLocation": "Lekki",
+    "popularSearches": ["Plumber", "Electrician", "Deep cleaning", "AC repair", "Carpenter"],
+    "rating": {
+      "average": "4.8",
+      "homes": "40,000+",
+      "city": "Lagos",
+      "avatars": [
+        "asset:users/amaka-eze.jpg",
+        "asset:users/tunde-b.jpg",
+        "asset:users/funke-o.jpg",
+        "asset:providers/chidi-okeke.jpg"
+      ]
+    },
+    "heroEscrow": {
+      "amount": 4000000,
+      "note": "Released when you confirm"
+    },
+    "heroProvider": {
+      "name": "Chidi O.",
+      "trade": "Plumber",
+      "rating": "4.9",
+      "eta": "arrives in 25 min",
+      "image": "asset:landing/whatsapp-voice-note.jpg"
+    },
+    "stats": [
+      {
+        "value": "12,000+",
+        "label": "Verified providers"
+      },
+      {
+        "value": "85,000+",
+        "label": "Jobs completed"
+      },
+      {
+        "value": "4.8 / 5",
+        "label": "Average rating"
+      },
+      {
+        "value": "₦2.1B",
+        "label": "Protected by escrow"
+      }
+    ],
+    "categoryCount": "40+",
+    "testimonials": [
+      {
+        "quote": "My sink was fixed the same afternoon. Paying through escrow meant I didn’t have to worry at all.",
+        "name": "Amaka E.",
+        "area": "Lekki Phase 1",
+        "avatar": "asset:users/amaka-eze.jpg"
+      },
+      {
+        "quote": "I described the job in Pidgin with a voice note and got three quotes in 20 minutes. Brilliant.",
+        "name": "Tunde B.",
+        "area": "Ikeja GRA",
+        "avatar": "asset:users/tunde-b.jpg"
+      },
+      {
+        "quote": "The cleaning agency sent a vetted team and I could track everything in the app.",
+        "name": "Funke O.",
+        "area": "Yaba",
+        "avatar": "asset:users/funke-o.jpg"
+      }
+    ]
+  },
+  "whatsappPreview": {
+    "user": {
+      "name": "Amaka E.",
+      "phoneMasked": "+234 803 ••• 4567"
+    }
+  },
+  "categories": [
+    {
+      "id": "plumbing",
+      "name": "Plumbing",
+      "group": "home-repairs",
+      "providerCount": "320+ pros",
+      "image": "asset:categories/plumbing.jpg",
+      "services": ["Leak repair", "Pipe installation", "Water heaters", "Boreholes & pumps"]
+    },
+    {
+      "id": "electrical",
+      "name": "Electrical",
+      "group": "home-repairs",
+      "providerCount": "280+ pros",
+      "image": "asset:categories/electrical.jpg",
+      "services": ["Wiring & rewiring", "Inverter & solar", "Lighting", "Fault finding"]
+    },
+    {
+      "id": "cleaning",
+      "name": "Cleaning",
+      "group": "cleaning",
+      "providerCount": "410+ pros",
+      "image": "asset:categories/cleaning.jpg",
+      "services": ["Deep cleaning", "Post-construction", "Fumigation", "Laundry"]
+    },
+    {
+      "id": "ac-appliances",
+      "name": "AC & appliances",
+      "group": "tech-appliances",
+      "providerCount": "150+ pros",
+      "image": "asset:categories/ac-appliances.jpg",
+      "services": ["AC servicing", "Fridge repair", "Generator repair", "Washing machines"]
+    },
+    {
+      "id": "carpentry",
+      "name": "Carpentry",
+      "group": "home-repairs",
+      "providerCount": "190+ pros",
+      "image": "asset:categories/carpentry.jpg",
+      "services": ["Custom furniture", "Wardrobes", "Doors & frames", "Roofing"]
+    },
+    {
+      "id": "painting",
+      "name": "Painting",
+      "group": "home-repairs",
+      "providerCount": "220+ pros",
+      "image": "asset:categories/painting.jpg",
+      "services": ["Interior painting", "Exterior painting", "POP ceilings", "Wallpaper"]
+    },
+    {
+      "id": "beauty-wellness",
+      "name": "Beauty & wellness",
+      "group": "beauty-wellness",
+      "providerCount": "260+ pros",
+      "image": "asset:categories/beauty-wellness.jpg",
+      "services": ["Hair styling", "Makeup", "Nails", "Massage"]
+    },
+    {
+      "id": "moving-haulage",
+      "name": "Moving & haulage",
+      "group": "moving",
+      "providerCount": "90+ pros",
+      "image": "asset:categories/moving-haulage.jpg",
+      "services": ["Home moving", "Office moving", "Packing", "Haulage"]
+    }
+  ],
+  "categoryGroups": [
+    {
+      "id": "home-repairs",
+      "label": "Home repairs"
+    },
+    {
+      "id": "cleaning",
+      "label": "Cleaning"
+    },
+    {
+      "id": "beauty-wellness",
+      "label": "Beauty & wellness"
+    },
+    {
+      "id": "events",
+      "label": "Events"
+    },
+    {
+      "id": "moving",
+      "label": "Moving"
+    },
+    {
+      "id": "tech-appliances",
+      "label": "Tech & appliances"
+    },
+    {
+      "id": "auto-care",
+      "label": "Auto care"
+    }
+  ],
+  "exploreCategoryIds": [
+    "plumbing",
+    "electrical",
+    "carpentry",
+    "cleaning",
+    "ac-appliances",
+    "painting"
+  ],
+  "homeCategoryIds": [
+    "plumbing",
+    "electrical",
+    "cleaning",
+    "ac-appliances",
+    "carpentry",
+    "painting",
+    "beauty-wellness",
+    "moving-haulage"
+  ],
+  "providers": [
+    {
+      "id": "chidi-okeke",
+      "name": "Chidi Okeke",
+      "verified": true,
+      "trade": "Plumber",
+      "type": "Individual artisan",
+      "shortType": "Artisan",
+      "kind": "artisan",
+      "rating": "4.9",
+      "reviewCount": 128,
+      "priceFrom": 1500000,
+      "availableToday": true,
+      "image": "asset:providers/chidi-okeke.jpg",
+      "tag": {
+        "label": "Available today",
+        "tone": "success"
+      }
+    },
+    {
+      "id": "ngozi-adeyemi",
+      "name": "Ngozi Adeyemi",
+      "verified": true,
+      "trade": "Electrician",
+      "type": "Sole business",
+      "shortType": "Sole business",
+      "kind": "sole-business",
+      "rating": "4.9",
+      "reviewCount": 204,
+      "priceFrom": 2000000,
+      "availableToday": true,
+      "image": "asset:providers/ngozi-adeyemi.jpg",
+      "tag": {
+        "label": "Available today",
+        "tone": "success"
+      }
+    },
+    {
+      "id": "sparkle-clean",
+      "name": "Sparkle Clean Co.",
+      "verified": true,
+      "trade": "Cleaning",
+      "type": "Agency",
+      "shortType": "Agency",
+      "kind": "agency",
+      "rating": "4.7",
+      "reviewCount": 502,
+      "priceFrom": 1200000,
+      "availableToday": false,
+      "image": "asset:categories/cleaning.jpg",
+      "tag": {
+        "label": "Agency",
+        "tone": "primary"
+      }
+    },
+    {
+      "id": "musa-ibrahim",
+      "name": "Musa Ibrahim",
+      "verified": true,
+      "trade": "AC technician",
+      "type": "Artisan",
+      "shortType": "Artisan",
+      "kind": "artisan",
+      "rating": "4.8",
+      "reviewCount": 167,
+      "priceFrom": 1800000,
+      "availableToday": false,
+      "image": "asset:providers/musa-ibrahim.jpg",
+      "tag": {
+        "label": "Next week",
+        "tone": "neutral"
+      }
+    },
+    {
+      "id": "badmus-woodworks",
+      "name": "Badmus Woodworks",
+      "verified": true,
+      "trade": "Carpentry",
+      "type": "Sole business",
+      "shortType": "Sole business",
+      "kind": "sole-business",
+      "rating": "4.9",
+      "reviewCount": 86,
+      "priceFrom": 4000000,
+      "availableToday": true,
+      "image": "asset:categories/carpentry.jpg",
+      "tag": {
+        "label": "Available today",
+        "tone": "success"
+      }
+    },
+    {
+      "id": "bisi-glam",
+      "name": "Bisi Glam Studio",
+      "verified": true,
+      "trade": "Beauty",
+      "type": "Sole business",
+      "shortType": "Sole business",
+      "kind": "sole-business",
+      "rating": "4.8",
+      "reviewCount": 311,
+      "priceFrom": 1000000,
+      "availableToday": false,
+      "image": "asset:categories/beauty-wellness.jpg",
+      "tag": {
+        "label": "Home visits",
+        "tone": "success"
+      }
+    },
+    {
+      "id": "brightspark",
+      "name": "BrightSpark Electrical",
+      "verified": true,
+      "trade": "Electrical",
+      "type": "Agency",
+      "shortType": "Agency",
+      "kind": "agency",
+      "rating": "4.8",
+      "reviewCount": 311,
+      "priceFrom": 2500000,
+      "availableToday": false,
+      "image": "asset:categories/electrical.jpg",
+      "tag": {
+        "label": "Agency",
+        "tone": "primary"
+      }
+    },
+    {
+      "id": "emeka-paints",
+      "name": "Emeka Paints",
+      "verified": true,
+      "trade": "Painting",
+      "type": "Artisan",
+      "shortType": "Artisan",
+      "kind": "artisan",
+      "rating": "4.6",
+      "reviewCount": 59,
+      "priceFrom": 3000000,
+      "availableToday": false,
+      "image": "asset:categories/painting.jpg",
+      "tag": {
+        "label": "Next week",
+        "tone": "neutral"
+      }
+    }
+  ],
+  "homeProviderIds": ["chidi-okeke", "ngozi-adeyemi", "sparkle-clean", "musa-ibrahim"],
+  "featuredArea": "Lekki"
+}
