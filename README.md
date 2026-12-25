@@ -25,12 +25,13 @@ npm run format:check  # Prettier (checks only)
 
 ## Settings (`.env`)
 
-| Variable                | Default                 | What it does                                                                                                                      |
-| ----------------------- | ----------------------- | --------------------------------------------------------------------------------------------------------------------------------- |
-| `VITE_API_BASE_URL`     | `/api/v1`               | Base path for API calls.                                                                                                          |
-| `VITE_API_PROXY_TARGET` | `http://localhost:4000` | In development Vite forwards `/api` here, because the API only accepts its own origin.                                            |
-| `VITE_USE_MOCKS`        | `true`                  | `true`: services return sample data from `src/mocks`. `false`: every service calls the API.                                       |
-| `VITE_LIVE_SERVICES`    | (empty)                 | With mocks on, services listed here (comma-separated, e.g. `auth`) call the real API anyway. See [Live services](#live-services). |
+| Variable                   | Default                 | What it does                                                                                                                      |
+| -------------------------- | ----------------------- | --------------------------------------------------------------------------------------------------------------------------------- |
+| `VITE_API_BASE_URL`        | `/api/v1`               | Base path for API calls.                                                                                                          |
+| `VITE_API_PROXY_TARGET`    | `http://localhost:4000` | In development Vite forwards `/api` here, because the API only accepts its own origin.                                            |
+| `VITE_USE_MOCKS`           | `true`                  | `true`: services return sample data from `src/mocks`. `false`: every service calls the API.                                       |
+| `VITE_LIVE_SERVICES`       | (empty)                 | With mocks on, services listed here (comma-separated, e.g. `auth`) call the real API anyway. See [Live services](#live-services). |
+| `VITE_GOOGLE_MAPS_API_KEY` | (empty)                 | Google Maps for the address map, place suggestions and "Use my current location". Empty shows a placeholder map.                  |
 
 Restart `npm run dev` after changing `.env`.
 
@@ -90,15 +91,45 @@ always come from `src/mocks/appConfig.json`.
 | `support` | Contact support                                        | `POST /support/messages`                                                   |
 | `landing` | Explore categories (`/categories`)                     | The rest of the landing pages always use `src/mocks/landing.json`          |
 
+Customer app (each name works on its own; list them all to try the whole flow):
+`onboarding`, `account`, `dashboard`, `project`, `search`, `provider`, `request`, `quote`,
+`booking`, `payment`, `job`, `dispute`, `message`, `notification`.
+
+- Some functions have no endpoint and always return mock data: voice-note transcription, the
+  support chat's canned replies and the visit time slots (worked out in the browser).
+- Payments go through Payaza: the checkout returns to `/payments/:id`, which confirms the payment.
+  Bank transfer and the wallet only show in mock mode.
+- Live updates: when `message`, `notification` or `dashboard` is live, the app opens the WebSocket
+  at `live.path` from `GET /config` (the dev proxy forwards it). Messages, read ticks, "typing…",
+  unread badges and notifications arrive over it; while it's down (or in mock mode) the screens
+  poll every few seconds instead.
+- Push notifications aren't set up yet.
+
 ### Mock log-ins and triggers (`src/mocks/auth.json`)
 
-- Log in with any password. `customer@test.com`, `artisan@test.com`, `sme@test.com`,
-  `agency@test.com` and `staff@test.com` open that role's app; any other email opens the app of the
-  account type picked in the form.
+- Log in with any password. `customer@test.com` is a set-up customer; `new.customer@test.com` has
+  no address and an unverified phone, so posting a project asks to finish the setup first.
+  `artisan@test.com`, `sme@test.com`, `agency@test.com` and `staff@test.com` open that role's app
+  (Coming soon for now). Any other email opens the app of the account type picked in the form.
 - `new@test.com` with the Client account type logs in as a new customer (goes to onboarding).
+- The code `000000` fails phone verification and the authenticator app set-up.
 - `wrong@test.com` gets "Incorrect email or password" and counts down the attempts left.
 - Sign-up with `taken@test.com` says the email is taken; the code `000000` is always wrong.
 - `/reset-password?token=expired` shows the expired-link screen.
+
+### Customer app in mock mode
+
+- Mock dates are relative to today, and mock progress (onboarding, published projects, payments,
+  jobs) is kept in `askmico_mock_state` in localStorage. Delete it to start again.
+- Main flow: post a project → open a quote → accept and pay into escrow → book the site visit →
+  the revised quote → top up → the job → confirm completion → review.
+- `/projects/PRJ-4900` has no suitable providers (the "better matches" panel).
+- Booking a visit: FlowRight Plumbing suggests a new time, AquaFix Services declines, everyone else
+  accepts. Tunde Plumbing Works never sends a quote after a request.
+- Quote QT-77120 (₦32,000) drops to ₦25,000 after asking for changes; 8 s after its visit is
+  booked, a revised quote of ₦37,000 arrives. Topping it up starts job JB-80211.
+- On a job, the "Demo" card does what the provider would (start, mark done, ask for a change).
+- Messages that share a phone number, @handle or WhatsApp are hidden.
 
 ## Design system
 
