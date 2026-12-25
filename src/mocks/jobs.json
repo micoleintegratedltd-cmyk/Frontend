@@ -1,0 +1,374 @@
+{
+  "_comment": "Jobs for jobService. A job starts once the agreed work is paid into escrow (after the site visit: the quote kept, or the revised quote topped up): `templates` (by quote id) give that job its tasks and updates, otherwise `defaultTemplate` is used. Chidi's job (QT-77120) starts as soon as the top-up is paid; other paid jobs wait for their work day. `jobs` exist from the start, one in every stage. Times like `doneMinutesAgo` count back from the moment the job starts. In `demoChange`, {name} is the provider's short name.",
+  "templates": {
+    "QT-77120": {
+      "id": "JB-80211",
+      "startsOnPayment": true,
+      "arrivedMinutesAgo": 45,
+      "tasks": [
+        {
+          "id": "t1",
+          "label": "Turn off the water and check the pipes",
+          "doneMinutesAgo": 17
+        },
+        {
+          "id": "t2",
+          "label": "Remove the old trap",
+          "doneMinutesAgo": 2
+        },
+        {
+          "id": "t3",
+          "label": "Fit the new trap and seal it"
+        },
+        {
+          "id": "t4",
+          "label": "Run the water and check for leaks"
+        }
+      ],
+      "updates": [
+        {
+          "id": "u1",
+          "text": "Old trap removed, fitting new one",
+          "minutesAgo": 16,
+          "photos": ["Before: leak", "Old trap removed"]
+        }
+      ],
+      "completion": {
+        "note": "New trap fitted, no leaks after test",
+        "photos": ["New trap fitted", "Pressure test", "Clean-up"]
+      },
+      "callRecording": true,
+      "demoChange": {
+        "title": "Replace the second pipe",
+        "note": "The second pipe under the sink is cracked. Replacing it adds about an hour. {name} sent photos from site. Please approve or decline.",
+        "timeline": "{name} found a second cracked pipe and asked for a change",
+        "extra": 1200000
+      }
+    }
+  },
+  "defaultTemplate": {
+    "tasks": [
+      {
+        "id": "t1",
+        "label": "Check the problem on site"
+      },
+      {
+        "id": "t2",
+        "label": "Do the agreed work"
+      },
+      {
+        "id": "t3",
+        "label": "Test everything and clean up"
+      }
+    ],
+    "updates": [],
+    "completion": {
+      "note": "Work finished and tested",
+      "photos": ["Finished work"]
+    },
+    "demoChange": {
+      "title": "Extra work found on site",
+      "note": "{name} found more work on site. It adds about an hour. {name} sent photos from site. Please approve or decline.",
+      "timeline": "{name} found extra work and asked for a change",
+      "extraPercent": 30
+    }
+  },
+  "changeReply": {
+    "note": "{name} priced your change: “{request}”. It adds about an hour. Please approve or decline.",
+    "timeline": "You asked for a change and {name} sent a new price",
+    "extraPercent": 8
+  },
+  "declineKeepPercent": 20,
+  "unfairDeclineReason": "I didn’t get a clear reason or photos",
+  "jobs": [
+    {
+      "id": "JB-80205",
+      "service": "Socket and wiring repair",
+      "providerId": "voltpro-electric",
+      "bookingId": "BK-55093",
+      "quoteId": "QT-77102",
+      "quoteVersion": 1,
+      "address": "home",
+      "requestedAt": "today-3T09:00",
+      "visitedAt": "today-1T11:00",
+      "paidAt": "today-1T15:00",
+      "workAt": "todayT08:00",
+      "startedAt": "todayT08:05",
+      "status": "in-progress",
+      "amount": 3000000,
+      "transportFee": 300000,
+      "tasks": [
+        {
+          "id": "t1",
+          "label": "Switch off the power and test the circuit",
+          "doneAt": "todayT08:40"
+        },
+        {
+          "id": "t2",
+          "label": "Replace the burnt sockets"
+        },
+        {
+          "id": "t3",
+          "label": "Check the wiring and switch back on"
+        }
+      ],
+      "updates": [
+        {
+          "id": "u1",
+          "text": "Burnt socket found in the kitchen, replacing it now",
+          "at": "todayT08:45",
+          "photos": ["Burnt socket", "Kitchen wiring"]
+        }
+      ],
+      "completion": {
+        "note": "All sockets replaced and tested",
+        "photos": ["New sockets"]
+      }
+    },
+    {
+      "id": "JB-80242",
+      "service": "Kitchen backsplash tiling",
+      "providerId": "tilecraft-masonry",
+      "bookingId": "BK-55110",
+      "quoteId": "QT-77140",
+      "quoteVersion": 1,
+      "address": "home",
+      "requestedAt": "today-5T10:00",
+      "visitedAt": "today-2T12:00",
+      "paidAt": "today-1T09:30",
+      "workAt": "today+2T09:00",
+      "status": "upcoming",
+      "amount": 6000000,
+      "transportFee": 400000,
+      "tasks": [
+        {
+          "id": "t1",
+          "label": "Remove the old tiles"
+        },
+        {
+          "id": "t2",
+          "label": "Lay and level the new tiles"
+        },
+        {
+          "id": "t3",
+          "label": "Grout, seal and clean up"
+        }
+      ],
+      "updates": [],
+      "completion": {
+        "note": "Backsplash tiled and sealed",
+        "photos": ["New backsplash"]
+      }
+    },
+    {
+      "id": "JB-80176",
+      "service": "AC servicing",
+      "providerId": "coolbreeze-ac",
+      "bookingId": "BK-55077",
+      "quoteId": "QT-77088",
+      "quoteVersion": 1,
+      "address": "home",
+      "requestedAt": "today-4T08:30",
+      "visitedAt": "today-2T10:00",
+      "paidAt": "today-2T14:00",
+      "workAt": "today-1T13:00",
+      "startedAt": "today-1T13:05",
+      "doneAt": "today-1T15:10",
+      "status": "awaiting-confirmation",
+      "amount": 2800000,
+      "transportFee": 300000,
+      "tasks": [
+        {
+          "id": "t1",
+          "label": "Clean the filters and coils",
+          "doneAt": "today-1T13:50"
+        },
+        {
+          "id": "t2",
+          "label": "Top up the gas on both units",
+          "doneAt": "today-1T14:40"
+        },
+        {
+          "id": "t3",
+          "label": "Test the cooling",
+          "doneAt": "today-1T15:05"
+        }
+      ],
+      "updates": [
+        {
+          "id": "u1",
+          "text": "Filters were very dusty, cleaned both units",
+          "at": "today-1T13:55",
+          "photos": ["Dusty filter", "Clean filter"]
+        }
+      ],
+      "completion": {
+        "note": "Both units cleaned and regassed, cooling well",
+        "photos": ["Indoor unit", "Outdoor unit", "Thermometer reading"]
+      }
+    },
+    {
+      "id": "JB-80198",
+      "service": "Inverter repair",
+      "providerId": "brightspark-electrical",
+      "bookingId": "BK-55107",
+      "quoteId": "QT-77061",
+      "quoteVersion": 1,
+      "address": "home",
+      "requestedAt": "today-6T09:00",
+      "visitedAt": "today-4T10:00",
+      "paidAt": "today-3T16:00",
+      "workAt": "today-1T10:00",
+      "startedAt": "today-1T10:20",
+      "doneAt": "today-1T14:30",
+      "status": "awaiting-confirmation",
+      "amount": 8500000,
+      "transportFee": 500000,
+      "assignee": "Kunle",
+      "disputeId": "DSP-3107",
+      "tasks": [
+        {
+          "id": "t1",
+          "label": "Test the batteries and charger",
+          "doneAt": "today-1T11:00"
+        },
+        {
+          "id": "t2",
+          "label": "Replace the charging board",
+          "doneAt": "today-1T13:30"
+        },
+        {
+          "id": "t3",
+          "label": "Run the inverter on full load",
+          "doneAt": "today-1T14:20"
+        }
+      ],
+      "updates": [],
+      "completion": {
+        "note": "Charging board replaced",
+        "photos": ["New charging board"]
+      }
+    },
+    {
+      "id": "JB-79902",
+      "service": "Wardrobe build",
+      "providerId": "badmus-woodworks",
+      "bookingId": "BK-54860",
+      "quoteId": "QT-76712",
+      "quoteVersion": 1,
+      "address": "home",
+      "requestedAt": "today-52T09:00",
+      "visitedAt": "today-50T11:00",
+      "paidAt": "today-49T10:00",
+      "workAt": "today-45T09:00",
+      "startedAt": "today-45T09:10",
+      "doneAt": "today-44T16:40",
+      "confirmedAt": "today-44T18:00",
+      "status": "completed",
+      "amount": 12000000,
+      "transportFee": 500000,
+      "tasks": [
+        {
+          "id": "t1",
+          "label": "Cut and fit the frame",
+          "doneAt": "today-45T15:00"
+        },
+        {
+          "id": "t2",
+          "label": "Hang the doors and fit the handles",
+          "doneAt": "today-44T13:00"
+        },
+        {
+          "id": "t3",
+          "label": "Sand, finish and clean up",
+          "doneAt": "today-44T16:30"
+        }
+      ],
+      "updates": [],
+      "completion": {
+        "note": "Wardrobe fitted with sliding doors",
+        "photos": ["Finished wardrobe"]
+      }
+    },
+    {
+      "id": "JB-79640",
+      "service": "Fix leaking kitchen sink",
+      "providerId": "chidi-okeke",
+      "bookingId": "BK-54731",
+      "quoteId": "QT-76530",
+      "quoteVersion": 1,
+      "address": "home",
+      "requestedAt": "today-50T08:00",
+      "visitedAt": "today-49T10:00",
+      "paidAt": "today-49T15:00",
+      "workAt": "today-48T09:00",
+      "startedAt": "today-48T09:30",
+      "doneAt": "today-48T12:00",
+      "status": "refunded",
+      "amount": 1800000,
+      "transportFee": 300000,
+      "refunded": 1500000,
+      "disputeId": "DSP-2984",
+      "tasks": [
+        {
+          "id": "t1",
+          "label": "Find the leak",
+          "doneAt": "today-48T10:00"
+        },
+        {
+          "id": "t2",
+          "label": "Reseal the waste pipe",
+          "doneAt": "today-48T11:40"
+        }
+      ],
+      "updates": [],
+      "completion": {
+        "note": "Waste pipe resealed",
+        "photos": ["Resealed pipe"]
+      }
+    },
+    {
+      "id": "JB-79511",
+      "service": "Repaint 3-bedroom flat",
+      "providerId": "colourpro-agency",
+      "bookingId": "BK-54602",
+      "quoteId": "QT-76401",
+      "quoteVersion": 1,
+      "address": "home",
+      "requestedAt": "today-70T09:00",
+      "visitedAt": "today-68T10:00",
+      "paidAt": "today-67T12:00",
+      "workAt": "today-62T08:00",
+      "startedAt": "today-62T08:15",
+      "doneAt": "today-59T17:00",
+      "confirmedAt": "today-57T10:00",
+      "status": "completed",
+      "amount": 15000000,
+      "transportFee": 600000,
+      "assignee": "Emeka",
+      "disputeId": "DSP-2710",
+      "tasks": [
+        {
+          "id": "t1",
+          "label": "Prepare and patch the walls",
+          "doneAt": "today-61T17:00"
+        },
+        {
+          "id": "t2",
+          "label": "Two coats in every room",
+          "doneAt": "today-59T15:00"
+        },
+        {
+          "id": "t3",
+          "label": "Clean up",
+          "doneAt": "today-59T16:50"
+        }
+      ],
+      "updates": [],
+      "completion": {
+        "note": "All rooms painted",
+        "photos": ["Living room"]
+      }
+    }
+  ]
+}

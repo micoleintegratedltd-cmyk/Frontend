@@ -8,6 +8,7 @@ import { useFormState } from '@/hooks/useFormState';
 import { ROUTES } from '@/routes/paths';
 import { forgotPassword } from '@/services/authService';
 import { emailError } from '@/utils/validation';
+import { errorMessage } from '@/utils/errors';
 
 export default function ForgotPasswordPage() {
   const navigate = useNavigate();
@@ -28,7 +29,7 @@ export default function ForgotPasswordPage() {
       await forgotPassword({ email: values.email });
       navigate(ROUTES.forgotPasswordSent, { state: { email: values.email } });
     } catch (requestError) {
-      setFailure(requestError.message);
+      setFailure(errorMessage(requestError));
     } finally {
       setSubmitting(false);
     }

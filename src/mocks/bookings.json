@@ -1,0 +1,4 @@
+{
+  "_comment": "Site visits that exist from the start (see bookingStore.js). A visit is booked after the quote is paid, so none exist yet; visits the customer books are added to mock state.",
+  "bookings": []
+}

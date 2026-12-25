@@ -1,6 +1,8 @@
 import { api, isMocked, mockResponse, mockError } from './api';
-import { getToken, setSession } from '@/utils/tokenStorage';
+import { getRoles, getToken, setRole, setSession, clearToken } from '@/utils/tokenStorage';
 import authMock from '@/mocks/auth.json';
+import { setMockState } from '@/mocks/mockState';
+import { maskPhone, toNigerianPhone } from '@/utils/format';
 import { acceptLegalDocuments } from './legalService';
 
 const USE_MOCKS = isMocked('auth');
@@ -97,6 +99,11 @@ const mockUser = (role, details) => ({
   role,
 });
 
+function startMockAccount(role) {
+  const state = authMock.newAccountState[role];
+  if (state) setMockState(state);
+}
+
 // Returns { user }, or { twoStep } when a sign-in code is needed.
 export async function login({ accountType, email, password }) {
   if (USE_MOCKS) {
@@ -110,14 +117,16 @@ export async function login({ accountType, email, password }) {
     mockAttemptsLeft = authMock.loginAttempts;
     // The role emails pick their app whatever account type was chosen.
     const account = authMock.accounts[email.trim().toLowerCase()];
+    if (account?.mockState) setMockState(account.mockState);
     const result = await mockResponse({
       token: authMock.token,
       user: mockUser(account?.role ?? accountType, {
         email,
+        roles: account?.roles ?? [account?.role ?? accountType],
         onboardingComplete: !isTrigger(email, triggers.newUserEmail),
       }),
     });
-    setSession({ token: result.token, role: result.user.role });
+    setSession({ token: result.token, role: result.user.role, roles: result.user.roles });
     return result;
   }
 
@@ -153,6 +162,19 @@ export async function verifyTwoStep({ challengeToken, method, code, trustDevice 
   );
 }
 
+export async function switchRole({ role }) {
+  if (!getRoles().includes(role)) {
+    return mockError('You don’t have that role yet.', { status: 403, data: { code: 'NO_ROLE' } });
+  }
+  if (USE_MOCKS) {
+    setRole(role);
+    return mockResponse({ role }, 400);
+  }
+  const { activeRole } = await call(() => api.put('/auth/session/role', { role: toApiRole(role) }));
+  setRole(fromApiRole(activeRole));
+  return { role: fromApiRole(activeRole) };
+}
+
 export async function register({ role, fullName, email, phone, password }) {
   if (USE_MOCKS) {
     if (isTrigger(email, triggers.takenEmail)) {
@@ -169,7 +191,7 @@ export async function register({ role, fullName, email, phone, password }) {
       role: toApiRole(SIGNUP_ROLES.includes(role) ? role : 'client'),
       fullName,
       email: email.trim(),
-      phone: phone || undefined,
+      phone: phone ? (toNigerianPhone(phone) ?? phone.trim()) : undefined,
       password,
       agreeToTerms: true,
     }),
@@ -182,6 +204,7 @@ export async function verifyOtp({ email, code, role }) {
     if (code === triggers.wrongOtp) {
       return mockError('That code didn’t work', { status: 422, data: { code: 'INVALID_CODE' } });
     }
+    startMockAccount(role);
     const result = await mockResponse({
       verified: true,
       token: authMock.token,
@@ -235,6 +258,7 @@ export async function getGoogleProfile() {
 
 export async function googleSignup({ role, phone }) {
   if (USE_MOCKS) {
+    startMockAccount(role);
     const result = await mockResponse({ token: authMock.token, user: mockUser(role, { phone }) });
     setSession({ token: result.token, role: result.user.role });
     return result;
@@ -246,7 +270,7 @@ export async function googleSignup({ role, phone }) {
       registrationToken: saved?.registrationToken,
       role: toApiRole(SIGNUP_ROLES.includes(role) ? role : 'client'),
       fullName: saved?.fullName,
-      phone,
+      phone: phone ? (toNigerianPhone(phone) ?? phone.trim()) : phone,
       agreeToTerms: true,
     }),
   );
@@ -284,4 +308,99 @@ export async function resetPassword({ token, password }) {
     return mockResponse({ updated: true });
   }
   return call(() => api.post('/auth/password/reset', { token, newPassword: password }));
+}
+
+/** Ends the session and clears every draft kept for this tab. */
+export async function logout() {
+  if (!USE_MOCKS) {
+    await api.post('/auth/logout').catch(() => {});
+  }
+  clearToken();
+  sessionStorage.clear();
+}
+
+const inSeconds = (seconds) => new Date(Date.now() + seconds * 1000).toISOString();
+let mockPendingPhone = null;
+
+export const PHONE_FORMAT_ERROR = 'Enter a Nigerian mobile number, e.g. 0803 000 0000.';
+
+/** Sent as +234…; changing the sign-in number needs `currentPassword`. */
+export async function sendPhoneCode({ phone, currentPassword }) {
+  const number = toNigerianPhone(phone);
+  if (!number) return mockError(PHONE_FORMAT_ERROR, { status: 422, delay: 0 });
+  if (USE_MOCKS) {
+    mockPendingPhone = number;
+    return mockResponse({ sentTo: maskPhone(number), resendAvailableAt: inSeconds(30) }, 600);
+  }
+  try {
+    return await call(() =>
+      api.post('/auth/phone', { phone: number, ...(currentPassword && { currentPassword }) }),
+    );
+  } catch (error) {
+    const field = error.errors?.find((item) => item.path === 'phone')?.message;
+    if (field) error.message = field;
+    throw error;
+  }
+}
+
+const WRONG_CODE = 'That code didn’t work. Check it and try again.';
+
+/** A wrong or expired 6-digit code gets a clear message instead of "Some fields are invalid". */
+async function checkCode(request) {
+  try {
+    return await call(request);
+  } catch (error) {
+    if (error.data?.code === 'CODE_EXPIRED')
+      error.message = 'This code has expired. Request a new one.';
+    else if (error.status === 422) error.message = WRONG_CODE;
+    throw error;
+  }
+}
+
+/** Mock: "000000" fails. */
+export async function verifyPhoneCode({ code }) {
+  if (USE_MOCKS) {
+    if (code === '000000') {
+      return mockError(WRONG_CODE, { status: 422, data: { code: 'INVALID_CODE' } });
+    }
+    const { setMockPhone } = await import('@/mocks/setupStore');
+    const masked = maskPhone(mockPendingPhone ?? '08030000000');
+    setMockPhone({ masked, verified: true });
+    return mockResponse({ phone: masked }, 600);
+  }
+  return checkCode(() => api.post('/auth/phone/verify', { code }));
+}
+
+const MOCK_SECRET = 'JBSWY3DPEHPK3PXP';
+
+/** Returns { secret, otpauthUri } for the QR code. */
+export async function startAuthenticatorSetup() {
+  if (USE_MOCKS) {
+    return mockResponse({
+      secret: MOCK_SECRET,
+      otpauthUri: `otpauth://totp/AskMico%3A${encodeURIComponent(authMock.user.email)}?secret=${MOCK_SECRET}&issuer=AskMico&algorithm=SHA1&digits=6&period=30`,
+    });
+  }
+  return call(() => api.post('/auth/two-step/authenticator'));
+}
+
+/** Mock: "000000" fails. */
+export async function confirmAuthenticator({ code }) {
+  if (USE_MOCKS) {
+    if (code === '000000') {
+      return mockError(WRONG_CODE, { status: 422, data: { code: 'INVALID_CODE' } });
+    }
+    return mockResponse({ enabled: true }, 600);
+  }
+  await checkCode(() => api.post('/auth/two-step/authenticator/confirm', { code }));
+  return { enabled: true };
+}
+
+/** The API may ask for the current `password` first. */
+export async function turnOffAuthenticator({ password } = {}) {
+  if (USE_MOCKS) return mockResponse({ enabled: false }, 500);
+  await call(() =>
+    api.delete('/auth/two-step/authenticator', password ? { data: { password } } : undefined),
+  );
+  return { enabled: false };
 }

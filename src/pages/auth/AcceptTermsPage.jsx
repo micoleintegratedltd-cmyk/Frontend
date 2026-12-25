@@ -10,6 +10,7 @@ import { roleHome } from '@/constants/roles';
 import { ROUTES } from '@/routes/paths';
 import { acceptTerms } from '@/services/authService';
 import { getRole } from '@/utils/tokenStorage';
+import { errorMessage } from '@/utils/errors';
 
 export default function AcceptTermsPage() {
   const navigate = useNavigate();
@@ -35,7 +36,7 @@ export default function AcceptTermsPage() {
       clear();
       navigate(roleHome(getRole()));
     } catch (acceptError) {
-      setError(acceptError.message);
+      setError(errorMessage(acceptError));
     } finally {
       setSubmitting(false);
     }
