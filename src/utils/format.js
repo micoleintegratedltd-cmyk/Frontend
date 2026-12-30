@@ -42,6 +42,7 @@ export function formatHour(value) {
   return formatTime(value).replace(':00', '');
 }
 
+/** "2026-11-08T09:00" → "Sat" */
 export function formatWeekday(value) {
   return new Date(value).toLocaleDateString('en-GB', { weekday: 'short' });
 }
@@ -105,6 +106,18 @@ export function formatRecent(value) {
   return formatShortDate(value);
 }
 
+/** Chat day separators: "Today", "Yesterday" or "Mon 21 Dec". */
+export function dayLabel(value) {
+  const days = daysAgo(value);
+  if (days <= 0) return 'Today';
+  if (days === 1) return 'Yesterday';
+  return new Date(value).toLocaleDateString('en-GB', {
+    weekday: 'short',
+    day: 'numeric',
+    month: 'short',
+  });
+}
+
 /** "Just now", "10 min ago", "Yesterday", "Tue", "Last week", "06 Nov"; `style` "short" → "10m ago". */
 export function formatAgo(value, { style = 'medium' } = {}) {
   const minutes = Math.floor((Date.now() - new Date(value)) / 60000);
@@ -151,4 +164,20 @@ export function initialsOf(name = '') {
     .slice(0, 2)
     .map((word) => word[0].toUpperCase())
     .join('');
+}
+
+// API ids (UUIDs) show their last 8 characters.
+export const shortId = (id = '') => (/^[0-9a-f-]{36}$/i.test(id) ? id.slice(-8).toUpperCase() : id);
+
+/** Nigerian mobile as +234… (accepts 0701…, 234…, +234…); null if it isn’t one. */
+export function toNigerianPhone(phone) {
+  const local = (phone ?? '').replace(/\D/g, '').replace(/^234/, '').replace(/^0/, '');
+  return /^[789][01]\d{8}$/.test(local) ? `+234${local}` : null;
+}
+
+/** "08031234567" or "+2348031234567" → "+234 803 ••• 4567" ('' when there's no number). */
+export function maskPhone(phone) {
+  const digits = (phone ?? '').replace(/\D/g, '');
+  if (!digits) return '';
+  return `+234 ${digits.replace(/^(234|0)/, '').slice(0, 3)} ••• ${digits.slice(-4)}`;
 }

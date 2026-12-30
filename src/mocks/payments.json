@@ -1,0 +1,11 @@
+{
+  "_comment": "Payment details for paymentService and quoteService. savedCard pays the transport fee after a rejected quote and is the card on the mock checkout. The wallet is too small for any quote, so paying with it fails.",
+  "savedCard": "Mastercard 4092",
+  "walletBalance": 1250000,
+  "escrowFee": 0,
+  "escrowAccount": {
+    "bank": "Providus Bank",
+    "accountName": "AskMico Escrow Ltd",
+    "accountNumber": "9900 4821 55"
+  }
+}

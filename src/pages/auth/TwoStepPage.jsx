@@ -7,6 +7,7 @@ import { Alert, Button, Checkbox, Input, OtpInput, TextLink } from '@/components
 import { ROUTES } from '@/routes/paths';
 import { sendTwoStepCode, verifyTwoStep } from '@/services/authService';
 import SigningInView from './SigningInView';
+import { errorMessage } from '@/utils/errors';
 
 const METHODS = {
   sms: {
@@ -30,6 +31,7 @@ const METHODS = {
   },
 };
 
+/** The login challenge comes in the navigation state. */
 export default function TwoStepPage() {
   const { state: challenge } = useLocation();
   const methods = (challenge?.methods ?? []).filter((method) => METHODS[method]);
@@ -49,7 +51,7 @@ export default function TwoStepPage() {
       const result = await sendTwoStepCode({ challengeToken: challenge.challengeToken });
       if (result.sentTo) setSentTo(result.sentTo);
     } catch (sendError) {
-      setError(sendError.message);
+      setError(errorMessage(sendError));
     }
   };
 
@@ -85,7 +87,7 @@ export default function TwoStepPage() {
       setUser(result.user);
     } catch (verifyError) {
       if (verifyError.data?.code === 'CHALLENGE_EXPIRED') setExpired(true);
-      setError(verifyError.message);
+      setError(errorMessage(verifyError));
       setSubmitting(false);
     }
   };

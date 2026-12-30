@@ -1,0 +1,202 @@
+{
+  "_comment": "Mock-mode data for onboardingService (and the account settings, which start from these answers): the customer's saved answers plus the option lists. A category's short label is used in the account summary.",
+  "user": {
+    "firstName": "Amaka",
+    "phoneMasked": "+234 803 ••• 4567"
+  },
+  "draft": {
+    "terms": {
+      "opened": {},
+      "termsPrivacy": false,
+      "escrow": false,
+      "marketing": false
+    },
+    "location": {
+      "state": "lagos",
+      "city": "Lekki Phase 1",
+      "address": "Plot 14, Admiralty Way",
+      "landmark": "",
+      "coords": {
+        "lat": 6.4478,
+        "lng": 3.4723
+      }
+    },
+    "profile": {
+      "photoUrl": "asset:users/amaka-eze.jpg",
+      "fullName": "Amaka Eze",
+      "dateOfBirth": "1992-03-14",
+      "gender": "female",
+      "language": "english",
+      "otherLanguages": ["english", "pidgin", "igbo"]
+    },
+    "preferences": {
+      "categories": ["plumbing", "electrical", "cleaning", "ac-appliances"],
+      "providerTypes": ["artisan", "sole-business"],
+      "budget": "20k-50k"
+    },
+    "notifications": {
+      "inApp": true,
+      "email": true,
+      "sms": true,
+      "whatsapp": false,
+      "quietFrom": "22:00",
+      "quietTo": "07:00"
+    },
+    "security": {
+      "twoStep": "sms",
+      "question": "first-school",
+      "answer": "",
+      "loginAlerts": true
+    }
+  },
+  "options": {
+    "genders": [
+      {
+        "value": "female",
+        "label": "Female"
+      },
+      {
+        "value": "male",
+        "label": "Male"
+      },
+      {
+        "value": "other",
+        "label": "Prefer not to say"
+      }
+    ],
+    "languages": [
+      {
+        "value": "english",
+        "label": "English"
+      },
+      {
+        "value": "pidgin",
+        "label": "Pidgin"
+      },
+      {
+        "value": "yoruba",
+        "label": "Yoruba"
+      },
+      {
+        "value": "igbo",
+        "label": "Igbo"
+      },
+      {
+        "value": "hausa",
+        "label": "Hausa"
+      },
+      {
+        "value": "french",
+        "label": "French"
+      }
+    ],
+    "categories": [
+      {
+        "value": "plumbing",
+        "label": "Plumbing"
+      },
+      {
+        "value": "electrical",
+        "label": "Electrical"
+      },
+      {
+        "value": "carpentry",
+        "label": "Carpentry"
+      },
+      {
+        "value": "cleaning",
+        "label": "Cleaning"
+      },
+      {
+        "value": "ac-appliances",
+        "label": "AC & appliances",
+        "short": "AC"
+      },
+      {
+        "value": "painting",
+        "label": "Painting"
+      },
+      {
+        "value": "moving-haulage",
+        "label": "Moving & haulage"
+      },
+      {
+        "value": "tiling-masonry",
+        "label": "Tiling & masonry"
+      },
+      {
+        "value": "beauty-wellness",
+        "label": "Beauty & wellness"
+      },
+      {
+        "value": "events-catering",
+        "label": "Events & catering"
+      },
+      {
+        "value": "auto-care",
+        "label": "Auto care"
+      },
+      {
+        "value": "tech-repairs",
+        "label": "Tech repairs"
+      }
+    ],
+    "providerTypes": [
+      {
+        "value": "artisan",
+        "label": "Individual artisans",
+        "description": "Fast, budget-friendly"
+      },
+      {
+        "value": "sole-business",
+        "label": "Sole businesses",
+        "description": "Registered small businesses"
+      },
+      {
+        "value": "agency",
+        "label": "Agencies",
+        "description": "Teams for bigger projects"
+      }
+    ],
+    "budgets": [
+      {
+        "value": "under-20k",
+        "label": "Under ₦20k"
+      },
+      {
+        "value": "20k-50k",
+        "label": "₦20k – ₦50k"
+      },
+      {
+        "value": "50k-150k",
+        "label": "₦50k – ₦150k"
+      },
+      {
+        "value": "150k-500k",
+        "label": "₦150k – ₦500k"
+      },
+      {
+        "value": "above-500k",
+        "label": "Above ₦500k"
+      }
+    ],
+    "securityQuestions": [
+      {
+        "value": "first-school",
+        "label": "What was the name of your first school?"
+      },
+      {
+        "value": "mother-maiden",
+        "label": "What is your mother’s maiden name?"
+      },
+      {
+        "value": "first-street",
+        "label": "What street did you grow up on?"
+      },
+      {
+        "value": "first-pet",
+        "label": "What was the name of your first pet?"
+      }
+    ]
+  }
+}

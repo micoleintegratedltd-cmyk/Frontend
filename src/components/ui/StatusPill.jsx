@@ -6,6 +6,7 @@ const TONES = {
   warning: 'bg-warning-soft text-warning',
   danger: 'bg-danger-soft text-danger',
   neutral: 'bg-surface text-muted',
+  violet: 'bg-violet-soft text-violet',
 };
 
 const SIZES = { md: 'text-sm', sm: 'text-footer' };

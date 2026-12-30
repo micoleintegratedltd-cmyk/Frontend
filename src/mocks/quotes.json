@@ -1,0 +1,214 @@
+{
+  "_comment": "Quotes for quoteService; the chat messages are in messages.json. A quote comes before the site visit: accept it, pay into escrow, then book the visit. Materials are listed for the customer to buy and are not in the total. Triggers: QT-77120 (Chidi) is revised to ₦25,000 by changes or in chat; once its visit is booked, Chidi sends `afterVisit` (the revised quote, +₦5,000) after afterVisitSeconds. Other providers keep their quote after the visit and the job starts. QT-77095 (BrightSpark) never sends a revised quote; everyone else takes 10% off the ticked lines. QT-76988 is accepted and unpaid.",
+  "neverRevises": "brightspark-electrical",
+  "quotes": [
+    {
+      "id": "QT-77120",
+      "projectId": "PRJ-4821",
+      "providerId": "chidi-okeke",
+      "bookingId": "BK-55082",
+      "service": "Leak repair",
+      "status": "received",
+      "duration": "1 day",
+      "workAt": "today+1T17:00",
+      "expiresAt": "todayT18:00",
+      "materials": [
+        {
+          "id": "trap",
+          "label": "P-trap and seals",
+          "detail": "1¼\" basin trap",
+          "qty": 1
+        },
+        {
+          "id": "pipe",
+          "label": "1\" PVC pipe",
+          "detail": "3 m lengths",
+          "qty": 2
+        },
+        {
+          "id": "sealant",
+          "label": "Silicone sealant",
+          "detail": "½\" chrome",
+          "qty": 2
+        }
+      ],
+      "work": [
+        {
+          "id": "workmanship",
+          "label": "Workmanship",
+          "detail": "1 day",
+          "amount": 2500000
+        },
+        {
+          "id": "transport",
+          "label": "Transport fare",
+          "amount": 300000
+        },
+        {
+          "id": "disposal",
+          "label": "Disposal of old parts",
+          "amount": 400000
+        }
+      ],
+      "revision": {
+        "note": "Workmanship lowered and disposal of old parts removed.",
+        "amounts": {
+          "workmanship": 2200000
+        },
+        "removed": ["disposal"]
+      },
+      "afterVisit": {
+        "note": "The angle valve under the sink is cracked. Chidi added its replacement to the workmanship and 1 valve to your materials list.",
+        "amounts": {
+          "workmanship": 3000000
+        },
+        "materials": [
+          {
+            "id": "valve",
+            "label": "Angle valve",
+            "detail": "½\" chrome",
+            "qty": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "QT-77095",
+      "projectId": "PRJ-4768",
+      "providerId": "brightspark-electrical",
+      "bookingId": "BK-55064",
+      "service": "Inverter repair",
+      "status": "negotiating",
+      "duration": "1 day",
+      "workAt": "today+5T10:00",
+      "expiresAt": "today+4T18:00",
+      "materials": [
+        {
+          "id": "board",
+          "label": "Charging board",
+          "detail": "5 kVA inverter",
+          "qty": 1
+        },
+        {
+          "id": "cables",
+          "label": "Cables and connectors",
+          "detail": "16 mm²",
+          "qty": 1
+        }
+      ],
+      "work": [
+        {
+          "id": "workmanship",
+          "label": "Workmanship",
+          "detail": "1 day",
+          "amount": 3200000
+        },
+        {
+          "id": "transport",
+          "label": "Transport fare",
+          "amount": 500000
+        },
+        {
+          "id": "testing",
+          "label": "Battery test",
+          "amount": 300000
+        }
+      ]
+    },
+    {
+      "id": "QT-77131",
+      "projectId": "PRJ-4815",
+      "providerId": "sparkle-clean",
+      "bookingId": "BK-55071",
+      "service": "Deep cleaning",
+      "status": "requested"
+    },
+    {
+      "id": "QT-76988",
+      "projectId": "PRJ-4702",
+      "providerId": "badmus-woodworks",
+      "bookingId": "BK-55020",
+      "service": "Wardrobe",
+      "status": "accepted",
+      "duration": "4 days",
+      "workAt": "today+6T09:00",
+      "expiresAt": "today+3T18:00",
+      "materials": [
+        {
+          "id": "board",
+          "label": "Board and veneer",
+          "detail": "18 mm, oak finish",
+          "qty": 6
+        },
+        {
+          "id": "fittings",
+          "label": "Hinges, rails and handles",
+          "detail": "Soft-close",
+          "qty": 1
+        }
+      ],
+      "work": [
+        {
+          "id": "workmanship",
+          "label": "Workmanship",
+          "detail": "4 days",
+          "amount": 9500000
+        },
+        {
+          "id": "transport",
+          "label": "Transport fare",
+          "amount": 700000
+        },
+        {
+          "id": "delivery",
+          "label": "Delivery of the wardrobe",
+          "amount": 1000000
+        }
+      ]
+    },
+    {
+      "id": "QT-77098",
+      "projectId": "PRJ-4790",
+      "providerId": "colourpro-agency",
+      "bookingId": "BK-55041",
+      "service": "Interior painting",
+      "status": "received",
+      "duration": "3 days",
+      "workAt": "today+10T09:00",
+      "expiresAt": "today+5T18:00",
+      "materials": [
+        {
+          "id": "paint",
+          "label": "Emulsion paint",
+          "detail": "20 L, off-white",
+          "qty": 6
+        },
+        {
+          "id": "supplies",
+          "label": "Filler, tape and rollers",
+          "detail": "Set",
+          "qty": 1
+        }
+      ],
+      "work": [
+        {
+          "id": "workmanship",
+          "label": "Workmanship",
+          "detail": "3 days",
+          "amount": 7500000
+        },
+        {
+          "id": "transport",
+          "label": "Transport fare",
+          "amount": 600000
+        },
+        {
+          "id": "cleanup",
+          "label": "Cleaning up",
+          "amount": 400000
+        }
+      ]
+    }
+  ],
+  "afterVisitSeconds": 8
+}

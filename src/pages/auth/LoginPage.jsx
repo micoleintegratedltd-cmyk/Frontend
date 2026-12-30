@@ -21,6 +21,7 @@ import { ROUTES } from '@/routes/paths';
 import { login, resendOtp } from '@/services/authService';
 import { emailError, hasErrors } from '@/utils/validation';
 import SigningInView from './SigningInView';
+import { errorMessage } from '@/utils/errors';
 
 function loginErrorMessage(attemptsLeft) {
   if (attemptsLeft == null) return 'Check your details and try again.';
@@ -52,7 +53,7 @@ export default function LoginPage() {
       updateDraft({ email: values.email.trim(), role: values.accountType });
       navigate(ROUTES.signupVerify);
     } catch (error) {
-      setFailure({ title: 'We couldn’t send a code', message: error.message });
+      setFailure({ title: 'We couldn’t send a code', message: errorMessage(error) });
     }
   };
 
@@ -69,6 +70,7 @@ export default function LoginPage() {
     setSubmitting(true);
     try {
       const result = await login(values);
+      // Accounts with two-step sign-in need a code first.
       if (result.twoStep) {
         navigate(ROUTES.loginTwoStep, {
           state: { ...result.twoStep, accountType: values.accountType },
@@ -84,13 +86,17 @@ export default function LoginPage() {
         });
         setErrors({ password: 'That password doesn’t match this account.' });
       } else if (error.data?.code === 'ACCOUNT_LOCKED') {
-        setFailure({ title: 'Your account is locked for now', message: error.message });
+        setFailure({ title: 'Your account is locked for now', message: errorMessage(error) });
       } else if (error.data?.code === 'ACCOUNT_SUSPENDED') {
-        setFailure({ title: 'Your account is suspended', message: error.message });
+        setFailure({ title: 'Your account is suspended', message: errorMessage(error) });
       } else if (error.data?.code === 'EMAIL_NOT_VERIFIED') {
-        setFailure({ title: 'Verify your email first', message: error.message, verify: true });
+        setFailure({
+          title: 'Verify your email first',
+          message: errorMessage(error),
+          verify: true,
+        });
       } else {
-        setFailure({ title: 'Something went wrong', message: error.message });
+        setFailure({ title: 'Something went wrong', message: errorMessage(error) });
       }
     } finally {
       setSubmitting(false);

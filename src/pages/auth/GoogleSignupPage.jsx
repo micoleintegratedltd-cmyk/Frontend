@@ -12,6 +12,7 @@ import { useSignupDraft } from '@/hooks/useSignupDraft';
 import { ROUTES } from '@/routes/paths';
 import { getGoogleProfile, googleSignup } from '@/services/authService';
 import { hasErrors, phoneError } from '@/utils/validation';
+import { errorMessage } from '@/utils/errors';
 
 export default function GoogleSignupPage() {
   const navigate = useNavigate();
@@ -29,7 +30,7 @@ export default function GoogleSignupPage() {
     let active = true;
     getGoogleProfile()
       .then((result) => active && setProfile(result))
-      .catch((error) => active && setFailure(error.message));
+      .catch((error) => active && setFailure(errorMessage(error)));
     return () => {
       active = false;
     };
@@ -50,7 +51,7 @@ export default function GoogleSignupPage() {
       await googleSignup(values);
       navigate(ROUTES.signupTerms);
     } catch (error) {
-      setFailure(error.message);
+      setFailure(errorMessage(error));
     } finally {
       setSubmitting(false);
     }

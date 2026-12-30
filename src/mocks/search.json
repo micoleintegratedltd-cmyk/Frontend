@@ -1,0 +1,158 @@
+{
+  "location": "Lekki Phase 1",
+  "popularCategories": [
+    {
+      "id": "plumbing",
+      "label": "Plumbing"
+    },
+    {
+      "id": "electrical",
+      "label": "Electrical"
+    },
+    {
+      "id": "carpentry",
+      "label": "Carpentry"
+    },
+    {
+      "id": "cleaning",
+      "label": "Cleaning"
+    },
+    {
+      "id": "ac-appliances",
+      "label": "AC & appliances"
+    },
+    {
+      "id": "painting",
+      "label": "Painting"
+    },
+    {
+      "id": "moving-haulage",
+      "label": "Moving"
+    },
+    {
+      "id": "tiling",
+      "label": "Tiling"
+    }
+  ],
+  "nearbyIds": ["chidi-okeke", "flowright-plumbing"],
+  "recentSearches": [
+    {
+      "label": "Plumber · Lekki Phase 1",
+      "query": "Plumber"
+    },
+    {
+      "label": "Inverter repair",
+      "query": "Inverter repair"
+    },
+    {
+      "label": "Deep cleaning 3-bedroom",
+      "query": "Deep cleaning 3-bedroom"
+    }
+  ],
+  "voiceResult": {
+    "text": "I need an electrician to fix my inverter today",
+    "query": "Inverter repair",
+    "when": "today"
+  },
+  "featured": [
+    {
+      "id": "emergency-plumbing",
+      "title": "Emergency plumbing",
+      "text": "Available in under 2 hours",
+      "image": "asset:categories/plumbing.jpg",
+      "search": {
+        "q": "Emergency plumbing",
+        "category": "plumbing",
+        "when": "emergency"
+      }
+    },
+    {
+      "id": "inverter-solar",
+      "title": "Inverter & solar setup",
+      "text": "Top-rated installers",
+      "image": "asset:categories/electrical.jpg",
+      "search": {
+        "q": "Inverter & solar",
+        "category": "electrical"
+      }
+    },
+    {
+      "id": "post-construction",
+      "title": "Post-construction cleaning",
+      "text": "Teams for big jobs",
+      "image": "asset:categories/cleaning.jpg",
+      "search": {
+        "q": "Post-construction",
+        "category": "cleaning"
+      }
+    }
+  ],
+  "categories": [
+    {
+      "id": "plumbing",
+      "label": "Plumbing",
+      "noun": "plumbers",
+      "keywords": [
+        "plumb",
+        "pipe",
+        "leak",
+        "sink",
+        "tap",
+        "borehole",
+        "water heater",
+        "toilet",
+        "drain"
+      ],
+      "services": ["Leak repair", "Pipe installation", "Water heaters", "Boreholes"]
+    },
+    {
+      "id": "electrical",
+      "label": "Electrical",
+      "noun": "electricians",
+      "keywords": ["electric", "wiring", "inverter", "solar", "light", "fault"],
+      "services": ["Wiring", "Inverter & solar", "Lighting", "Fault finding"]
+    },
+    {
+      "id": "carpentry",
+      "label": "Carpentry",
+      "noun": "carpenters",
+      "keywords": ["carpent", "furniture", "wardrobe", "door", "roof", "wood"],
+      "services": ["Furniture", "Wardrobes", "Doors", "Roofing"]
+    },
+    {
+      "id": "cleaning",
+      "label": "Cleaning",
+      "noun": "cleaners",
+      "keywords": ["clean", "fumigat", "laundry"],
+      "services": ["Deep cleaning", "Post-construction", "Fumigation", "Laundry"]
+    },
+    {
+      "id": "ac-appliances",
+      "label": "AC & appliances",
+      "noun": "AC technicians",
+      "keywords": ["ac ", "air con", "fridge", "generator", "washer", "appliance"],
+      "services": ["AC servicing", "Fridges", "Generators", "Washers"]
+    },
+    {
+      "id": "painting",
+      "label": "Painting",
+      "noun": "painters",
+      "keywords": ["paint", "pop", "ceiling", "wallpaper"],
+      "services": ["Interior", "Exterior", "POP ceilings", "Wallpaper"]
+    },
+    {
+      "id": "moving-haulage",
+      "label": "Moving",
+      "noun": "movers",
+      "keywords": ["mov", "haulage", "packing", "relocat"],
+      "services": ["Home moves", "Office moves", "Haulage", "Packing"]
+    },
+    {
+      "id": "tiling",
+      "label": "Tiling & masonry",
+      "noun": "tilers",
+      "keywords": ["tile", "tiling", "mason", "interlock", "plaster"],
+      "services": ["Floor tiles", "Wall tiles", "Interlocking", "Plastering"]
+    }
+  ]
+}

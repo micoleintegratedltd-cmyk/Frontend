@@ -8,6 +8,7 @@ import { useBackLink } from '@/hooks/useBackLink';
 import { ROUTES } from '@/routes/paths';
 import { getLegalDocument } from '@/services/legalService';
 import { cn } from '@/utils/cn';
+import { errorMessage } from '@/utils/errors';
 
 const TABS = [
   { type: 'terms', label: 'Terms of Service', to: ROUTES.terms },
@@ -23,7 +24,7 @@ export default function LegalPage({ type }) {
     let active = true;
     getLegalDocument(type)
       .then((document) => active && setLoaded({ type, document, error: '' }))
-      .catch((error) => active && setLoaded({ type, document: null, error: error.message }));
+      .catch((error) => active && setLoaded({ type, document: null, error: errorMessage(error) }));
     return () => {
       active = false;
     };

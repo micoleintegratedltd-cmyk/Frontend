@@ -1,0 +1,122 @@
+{
+  "_comment": "Mock-mode data for messageService. One conversation per provider (id = provider id) plus AskMico support (id \"support\"). Messages tagged with quoteId also show in that quote's chat. {workDay} is the quote's work day, {visitDay} the booking's visit day. readAt: messages from the other side after it are unread. Sending a phone number, @handle or WhatsApp link hides the message. Providers and support answer after a moment.",
+  "providerReply": "Thanks, I’ve seen your message. I’ll get back to you shortly.",
+  "supportReply": "Thanks for your message. Someone from the AskMico team will reply here within a few minutes.",
+  "support": {
+    "name": "AskMico Support",
+    "initials": "AM",
+    "about": "Help with payments, jobs and disputes"
+  },
+  "conversations": [
+    {
+      "id": "chidi-okeke",
+      "chatName": "Chidi O.",
+      "quoteId": "QT-77120",
+      "readAt": "now-0m",
+      "messages": [
+        {
+          "id": "m1",
+          "from": "customer",
+          "quoteId": "QT-77120",
+          "text": "Hi Chidi, ₦32,000 is a bit above my budget. Can you do ₦24,000?",
+          "sentAt": "today-1T10:02"
+        },
+        {
+          "id": "m2",
+          "from": "provider",
+          "quoteId": "QT-77120",
+          "text": "I can do ₦25,000 if we skip the disposal of old parts. I can also come {workDay} evening.",
+          "sentAt": "today-1T10:05"
+        },
+        {
+          "id": "m3",
+          "from": "provider",
+          "text": "Good afternoon! Confirming I’ll be there at 5 PM today.",
+          "sentAt": "now-94m"
+        },
+        {
+          "id": "m4",
+          "from": "customer",
+          "text": "Great, gate code is 2210.",
+          "sentAt": "now-92m"
+        },
+        {
+          "id": "m5",
+          "from": "provider",
+          "text": "On my way, 10 minutes out.",
+          "sentAt": "now-2m"
+        },
+        {
+          "id": "m6",
+          "from": "provider",
+          "hidden": true,
+          "sentAt": "now-1m"
+        }
+      ]
+    },
+    {
+      "id": "brightspark-electrical",
+      "quoteId": "QT-77095",
+      "readAt": "today-1T16:00",
+      "messages": [
+        {
+          "id": "m1",
+          "from": "customer",
+          "quoteId": "QT-77095",
+          "text": "Hi, can you bring the price of the charging board down a little?",
+          "sentAt": "today-1T15:20"
+        },
+        {
+          "id": "m2",
+          "from": "provider",
+          "quoteId": "QT-77095",
+          "text": "Let me check with our supplier and get back to you.",
+          "sentAt": "today-1T15:31"
+        },
+        {
+          "id": "m3",
+          "from": "provider",
+          "quoteId": "QT-77095",
+          "text": "We can do ₦72,000 for the inverter.",
+          "sentAt": "today-1T17:05"
+        }
+      ]
+    },
+    {
+      "id": "sparkle-clean",
+      "readAt": "today-2T09:00",
+      "messages": [
+        {
+          "id": "m1",
+          "from": "customer",
+          "text": "Hi, can you come and look at the flat before my guests arrive?",
+          "sentAt": "today-2T08:40"
+        },
+        {
+          "id": "m2",
+          "from": "provider",
+          "text": "Yes. I’ll send you a quote first, then you can book the visit.",
+          "sentAt": "today-2T09:30"
+        }
+      ]
+    },
+    {
+      "id": "support",
+      "readAt": "today-3T12:00",
+      "messages": [
+        {
+          "id": "m1",
+          "from": "support",
+          "text": "Hi Amaka, welcome to AskMico. Message us here any time you need help.",
+          "sentAt": "today-9T09:00"
+        },
+        {
+          "id": "m2",
+          "from": "support",
+          "text": "Your escrow payment is confirmed.",
+          "sentAt": "today-3T09:15"
+        }
+      ]
+    }
+  ]
+}

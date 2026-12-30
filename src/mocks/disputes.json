@@ -1,0 +1,66 @@
+{
+  "_comment": "Disputes and extra-money reports for disputeService. DSP-3107 opens `openedMinutesAgo` before the page loads, so the provider's 24 hours are always running. Disputes the customer raises get the provider's answer after 10 seconds; reports are resolved after 8 seconds.",
+  "disputes": [
+    {
+      "id": "DSP-3107",
+      "jobId": "JB-80198",
+      "reason": "Work not completed as agreed",
+      "description": "The inverter still trips off every evening after 7 PM. The technician left before testing it with the full load and hasn’t returned my calls.",
+      "files": [
+        {
+          "name": "inverter-display.jpg",
+          "kind": "image"
+        },
+        {
+          "name": "wiring.jpg",
+          "kind": "image"
+        },
+        {
+          "name": "video-trip.mp4",
+          "kind": "video"
+        }
+      ],
+      "openedMinutesAgo": 300,
+      "status": "awaiting-response"
+    },
+    {
+      "id": "DSP-2984",
+      "jobId": "JB-79640",
+      "reason": "Poor quality",
+      "description": "The sink started leaking again two days after the repair.",
+      "files": [
+        {
+          "name": "leak-again.jpg",
+          "kind": "image"
+        }
+      ],
+      "openedAt": "today-47T09:00",
+      "providerRespondedAt": "today-46T12:00",
+      "providerResponse": "We can’t come back this week. Refund the customer.",
+      "resolvedAt": "today-44T15:00",
+      "status": "refunded",
+      "refund": 1500000,
+      "decision": "We refunded ₦15,000 to you. Chidi kept the ₦3,000 transport fare."
+    },
+    {
+      "id": "DSP-2710",
+      "jobId": "JB-79511",
+      "reason": "Damage to property",
+      "description": "Paint was spilled on the living room tiles and left to dry.",
+      "files": [
+        {
+          "name": "tiles.jpg",
+          "kind": "image"
+        }
+      ],
+      "openedAt": "today-59T19:00",
+      "providerRespondedAt": "today-58T10:00",
+      "providerResponse": "Sorry about that. We’ll send someone to clean the tiles tomorrow.",
+      "resolvedAt": "today-57T10:00",
+      "status": "closed",
+      "decision": "ColourPro cleaned the tiles and you closed the case. The payment was released."
+    }
+  ],
+  "providerReply": "We’ve seen the complaint and will come back to check the work.",
+  "reportReply": "Hi {firstName}, we spoke with {name}. The extra {amount} is not allowed. If more work is really needed, {name} must send a change request in the app for you to approve."
+}

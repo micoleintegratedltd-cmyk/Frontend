@@ -9,6 +9,7 @@ import { useCountdown } from '@/hooks/useCountdown';
 import { ROUTES } from '@/routes/paths';
 import { forgotPassword, MOCK_RESET_TOKEN } from '@/services/authService';
 import { formatTimer } from '@/utils/format';
+import { errorMessage } from '@/utils/errors';
 
 const RESEND_COOLDOWN = 60;
 const STEPS = ['Open the email from AskMico', 'Tap “Reset password”', 'Choose a new password'];
@@ -28,7 +29,7 @@ export default function CheckInboxPage() {
       await forgotPassword({ email });
       cooldown.start(RESEND_COOLDOWN);
     } catch (error) {
-      setFailure(error.message);
+      setFailure(errorMessage(error));
     } finally {
       setResending(false);
     }

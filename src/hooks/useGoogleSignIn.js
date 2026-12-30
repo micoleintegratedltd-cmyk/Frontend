@@ -5,6 +5,7 @@ import { useAppConfig } from '@/hooks/useAppConfig';
 import { ROUTES } from '@/routes/paths';
 import { AUTH_IS_MOCKED, googleSignIn } from '@/services/authService';
 import { requestGoogleIdToken } from '@/utils/googleIdentity';
+import { errorMessage } from '@/utils/errors';
 
 export function useGoogleSignIn() {
   const navigate = useNavigate();
@@ -25,7 +26,7 @@ export function useGoogleSignIn() {
       if (result.registration) navigate(ROUTES.signupGoogle);
       else navigate(roleHome(result.user.role), { replace: true });
     } catch (signInError) {
-      setError(signInError.message);
+      setError(errorMessage(signInError));
     } finally {
       setBusy(false);
     }

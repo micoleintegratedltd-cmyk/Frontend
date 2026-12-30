@@ -3,7 +3,7 @@ import SectionHeading from '@/components/landing/SectionHeading';
 import PublicLayout from '@/components/layout/PublicLayout';
 import CategoryCard from '@/components/marketplace/CategoryCard';
 import ProviderCard from '@/components/marketplace/ProviderCard';
-import { Alert, Button, Spinner } from '@/components/ui';
+import { Button, LoadError, Spinner } from '@/components/ui';
 import { useServiceData } from '@/hooks/useServiceData';
 import { ROUTES } from '@/routes/paths';
 import { getHomeContent } from '@/services/landingService';
@@ -91,9 +91,7 @@ export default function LandingPage() {
     <PublicLayout loginStyle="button" footer ready={Boolean(content)}>
       {error && (
         <div className="mx-auto max-w-312 px-5 py-10 sm:px-10">
-          <Alert variant="danger" title="We couldn’t load this page">
-            {error.message}
-          </Alert>
+          <LoadError title="We couldn’t load this page" error={error} />
         </div>
       )}
       {!content && !error && (

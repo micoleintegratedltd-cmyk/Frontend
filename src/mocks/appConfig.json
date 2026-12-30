@@ -1,6 +1,64 @@
 {
+  "_comment": "appName, logoUrl and whatsappNumber aren't in GET /config, so real mode keeps these values; the rest mirrors GET /config. payments.payaza is null until the API has a Payaza key.",
   "appName": "AskMico",
   "logoUrl": null,
   "whatsappNumber": "+234 700 275 6426",
-  "googleClientId": null
+  "googleClientId": null,
+  "payments": {
+    "currency": "NGN",
+    "checkout": true,
+    "bankTransfer": true,
+    "payaza": null
+  },
+  "uploads": {
+    "customerAvatar": {
+      "maxBytes": 5242880,
+      "contentTypes": ["image/jpeg", "image/png"]
+    },
+    "artisanPhoto": {
+      "maxBytes": 5242880,
+      "contentTypes": ["image/jpeg", "image/png", "image/webp"]
+    },
+    "portfolio": {
+      "maxBytes": 10485760,
+      "contentTypes": ["image/jpeg", "image/png", "image/webp"]
+    },
+    "verificationDocument": {
+      "maxBytes": 10485760,
+      "contentTypes": ["image/jpeg", "image/png", "application/pdf"]
+    },
+    "projectAttachment": {
+      "maxBytes": 52428800,
+      "contentTypes": [
+        "image/jpeg",
+        "image/png",
+        "image/webp",
+        "application/pdf",
+        "video/mp4",
+        "audio/mp4",
+        "audio/mpeg",
+        "audio/webm",
+        "audio/ogg"
+      ]
+    },
+    "jobFile": {
+      "maxBytes": 20971520,
+      "contentTypes": ["image/jpeg", "image/png", "image/webp"]
+    },
+    "disputeFile": {
+      "maxBytes": 20971520,
+      "contentTypes": ["image/jpeg", "image/png", "image/webp"]
+    },
+    "messageAttachment": {
+      "maxBytes": 20971520,
+      "contentTypes": ["image/jpeg", "image/png", "image/webp"]
+    },
+    "reviewPhoto": {
+      "maxBytes": 20971520,
+      "contentTypes": ["image/jpeg", "image/png", "image/webp"]
+    }
+  },
+  "supportEmail": "support@askmico.com",
+  "livePath": "/api/v1/live",
+  "pushEnabled": false
 }

@@ -1,0 +1,744 @@
+{
+  "_comment": "Provider catalog for searchService, providerService and bookingService. Dates are relative to today (see mockDates.js). Booking triggers: flowright-plumbing always suggests a new time, aquafix-services always declines, tunde-plumbing-works has not replied yet, everyone else accepts.",
+  "providers": [
+    {
+      "id": "chidi-okeke",
+      "name": "Chidi Okeke",
+      "shortName": "Chidi",
+      "image": "asset:providers/chidi-okeke.jpg",
+      "verified": true,
+      "verifications": ["id", "address"],
+      "verificationLabel": "ID verified",
+      "trade": "Plumber",
+      "category": "plumbing",
+      "kind": "artisan",
+      "rating": 4.9,
+      "reviewCount": 128,
+      "jobs": 212,
+      "distanceKm": 2.1,
+      "priceFrom": 1500000,
+      "responseRate": 98,
+      "repliesIn": "~8 min",
+      "memberSince": "March 2021",
+      "areas": "Lekki & Victoria Island",
+      "serviceArea": "Lekki, VI, Ikoyi",
+      "experienceYears": 9,
+      "hours": "Mon–Sat, 8 AM – 6 PM",
+      "nextAvailable": "today+3T09:00",
+      "availability": {
+        "today": 1,
+        "weekend": 1,
+        "week": 1,
+        "emergency": 0
+      },
+      "payment": "Escrow or direct",
+      "tag": {
+        "label": "Available today",
+        "tone": "success"
+      },
+      "about": "Licensed plumber with 9 years’ experience in residential plumbing across Lekki and VI. I specialise in leak detection, kitchen and bathroom fittings and water heater installs. I bring my own tools and give a 3-month warranty on all work.",
+      "services": [
+        {
+          "name": "Leak repair",
+          "priceFrom": 1500000
+        },
+        {
+          "name": "Sink & tap fitting",
+          "priceFrom": 1800000
+        },
+        {
+          "name": "Water heater install",
+          "priceFrom": 3500000
+        },
+        {
+          "name": "Toilet repair",
+          "priceFrom": 1500000
+        },
+        {
+          "name": "Pipe replacement",
+          "priceFrom": 2500000
+        },
+        {
+          "name": "Drain unblocking",
+          "priceFrom": 1200000
+        }
+      ],
+      "portfolioCount": 24,
+      "portfolio": [
+        "asset:categories/plumbing.jpg",
+        "asset:landing/hero-home-visit.jpg",
+        "asset:categories/ac-appliances.jpg",
+        "asset:landing/explore-services-handshake.jpg",
+        "asset:categories/electrical.jpg",
+        "asset:categories/carpentry.jpg"
+      ],
+      "ratingBreakdown": {
+        "5": 118,
+        "4": 8,
+        "3": 1,
+        "2": 1,
+        "1": 0
+      },
+      "profileVerification": "ID + address verified"
+    },
+    {
+      "id": "flowright-plumbing",
+      "name": "FlowRight Plumbing",
+      "shortName": "FlowRight",
+      "image": "asset:providers/musa-ibrahim.jpg",
+      "verified": true,
+      "verifications": ["id", "cac"],
+      "verificationLabel": "CAC registered",
+      "trade": "Plumbing",
+      "category": "plumbing",
+      "kind": "sole-business",
+      "rating": 4.8,
+      "reviewCount": 210,
+      "jobs": 390,
+      "distanceKm": 3.0,
+      "priceFrom": 2000000,
+      "responseRate": 95,
+      "repliesIn": "~15 min",
+      "memberSince": "June 2020",
+      "areas": "Lekki & Victoria Island",
+      "serviceArea": "Lekki, VI, Ikoyi",
+      "experienceYears": 7,
+      "hours": "Mon–Sat, 8 AM – 6 PM",
+      "nextAvailable": "today+3T11:00",
+      "availability": {
+        "today": 1,
+        "weekend": 1,
+        "week": 1,
+        "emergency": 1
+      },
+      "payment": "Escrow required",
+      "tag": {
+        "label": "Available today",
+        "tone": "success"
+      }
+    },
+    {
+      "id": "aquafix-services",
+      "name": "AquaFix Services",
+      "shortName": "AquaFix",
+      "image": "asset:users/tunde-b.jpg",
+      "verified": true,
+      "verifications": ["id", "cac", "background"],
+      "verificationLabel": "CAC + team vetted",
+      "trade": "Plumbing",
+      "category": "plumbing",
+      "kind": "agency",
+      "rating": 4.7,
+      "reviewCount": 540,
+      "jobs": 1140,
+      "distanceKm": 5.2,
+      "priceFrom": 3000000,
+      "responseRate": 99,
+      "repliesIn": "~5 min",
+      "memberSince": "January 2019",
+      "areas": "Lekki & Victoria Island",
+      "serviceArea": "Lekki, VI, Ikoyi",
+      "experienceYears": 10,
+      "hours": "Mon–Sat, 8 AM – 6 PM",
+      "nextAvailable": "today+2T14:00",
+      "availability": {
+        "today": 0,
+        "weekend": 1,
+        "week": 1,
+        "emergency": 1
+      },
+      "payment": "Escrow required",
+      "tag": {
+        "label": "Agency",
+        "tone": "primary"
+      }
+    },
+    {
+      "id": "tunde-plumbing-works",
+      "name": "Tunde Plumbing Works",
+      "shortName": "Tunde",
+      "image": "asset:users/tunde-b.jpg",
+      "verified": true,
+      "verifications": ["id"],
+      "verificationLabel": "ID verified",
+      "trade": "Plumber",
+      "category": "plumbing",
+      "kind": "artisan",
+      "rating": 4.5,
+      "reviewCount": 41,
+      "jobs": 63,
+      "distanceKm": 4.4,
+      "priceFrom": 1200000,
+      "responseRate": 90,
+      "repliesIn": "~30 min",
+      "memberSince": "August 2023",
+      "areas": "Lekki & Victoria Island",
+      "serviceArea": "Lekki, VI, Ikoyi",
+      "experienceYears": 4,
+      "hours": "Mon–Sat, 8 AM – 6 PM",
+      "nextAvailable": "today+7T10:00",
+      "availability": {
+        "today": 0,
+        "weekend": 0,
+        "week": 1,
+        "emergency": 0
+      },
+      "payment": "Escrow or direct",
+      "tag": {
+        "label": "Next week",
+        "tone": "neutral"
+      }
+    },
+    {
+      "id": "pipemasters-lekki",
+      "name": "PipeMasters Lekki",
+      "shortName": "PipeMasters",
+      "image": "asset:categories/plumbing.jpg",
+      "verified": true,
+      "verifications": ["cac"],
+      "verificationLabel": "CAC registered",
+      "trade": "Plumbing",
+      "category": "plumbing",
+      "kind": "sole-business",
+      "rating": 4.6,
+      "reviewCount": 96,
+      "jobs": 150,
+      "distanceKm": 1.8,
+      "priceFrom": 1800000,
+      "responseRate": 93,
+      "repliesIn": "~20 min",
+      "memberSince": "May 2022",
+      "areas": "Lekki & Victoria Island",
+      "serviceArea": "Lekki, VI, Ikoyi",
+      "experienceYears": 5,
+      "hours": "Mon–Sat, 8 AM – 6 PM",
+      "nextAvailable": "today+2T11:00",
+      "availability": {
+        "today": 0,
+        "weekend": 1,
+        "week": 1,
+        "emergency": 0
+      },
+      "payment": "Escrow required",
+      "tag": {
+        "label": "Next week",
+        "tone": "neutral"
+      }
+    },
+    {
+      "id": "emeka-nwosu",
+      "name": "Emeka Nwosu",
+      "shortName": "Emeka",
+      "image": "asset:users/tunde-b.jpg",
+      "verified": true,
+      "verifications": ["id", "background"],
+      "verificationLabel": "ID verified",
+      "trade": "Plumber",
+      "category": "plumbing",
+      "kind": "artisan",
+      "rating": 4.8,
+      "reviewCount": 73,
+      "jobs": 96,
+      "distanceKm": 3.6,
+      "priceFrom": 1400000,
+      "responseRate": 96,
+      "repliesIn": "~10 min",
+      "memberSince": "February 2022",
+      "areas": "Lekki & Victoria Island",
+      "serviceArea": "Lekki, VI, Ikoyi",
+      "experienceYears": 6,
+      "hours": "Mon–Sat, 8 AM – 6 PM",
+      "nextAvailable": "today+1T16:00",
+      "availability": {
+        "today": 1,
+        "weekend": 0,
+        "week": 1,
+        "emergency": 0
+      },
+      "payment": "Escrow or direct",
+      "tag": {
+        "label": "Available today",
+        "tone": "success"
+      }
+    },
+    {
+      "id": "homefix-pros",
+      "name": "HomeFix Pros",
+      "shortName": "HomeFix",
+      "image": "asset:landing/hero-home-visit.jpg",
+      "verified": true,
+      "verifications": ["cac", "background"],
+      "verificationLabel": "CAC + team vetted",
+      "trade": "Plumbing",
+      "category": "plumbing",
+      "kind": "agency",
+      "rating": 4.4,
+      "reviewCount": 388,
+      "jobs": 610,
+      "distanceKm": 6.1,
+      "priceFrom": 2500000,
+      "responseRate": 92,
+      "repliesIn": "~12 min",
+      "memberSince": "October 2019",
+      "areas": "Lekki & Victoria Island",
+      "serviceArea": "Lekki, VI, Ikoyi",
+      "experienceYears": 5,
+      "hours": "Mon–Sat, 8 AM – 6 PM",
+      "nextAvailable": "today+3T08:00",
+      "availability": {
+        "today": 0,
+        "weekend": 1,
+        "week": 1,
+        "emergency": 1
+      },
+      "payment": "Escrow required",
+      "tag": {
+        "label": "Agency",
+        "tone": "primary"
+      }
+    },
+    {
+      "id": "bayo-pipes",
+      "name": "Bayo Pipes & Fittings",
+      "shortName": "Bayo",
+      "image": "asset:categories/plumbing.jpg",
+      "verified": true,
+      "verifications": ["cac"],
+      "verificationLabel": "CAC registered",
+      "trade": "Plumbing",
+      "category": "plumbing",
+      "kind": "sole-business",
+      "rating": 4.3,
+      "reviewCount": 52,
+      "jobs": 80,
+      "distanceKm": 4.9,
+      "priceFrom": 1000000,
+      "responseRate": 88,
+      "repliesIn": "~40 min",
+      "memberSince": "March 2023",
+      "areas": "Lekki & Victoria Island",
+      "serviceArea": "Lekki, VI, Ikoyi",
+      "experienceYears": 5,
+      "hours": "Mon–Sat, 8 AM – 6 PM",
+      "nextAvailable": "today+6T12:00",
+      "availability": {
+        "today": 0,
+        "weekend": 0,
+        "week": 1,
+        "emergency": 0
+      },
+      "payment": "Escrow or direct",
+      "tag": {
+        "label": "Next week",
+        "tone": "neutral"
+      }
+    },
+    {
+      "id": "brightspark-electrical",
+      "name": "BrightSpark Electrical",
+      "shortName": "BrightSpark",
+      "image": "asset:providers/ngozi-adeyemi.jpg",
+      "verified": true,
+      "verifications": ["id", "cac", "background"],
+      "verificationLabel": "CAC + team vetted",
+      "trade": "Electrical",
+      "category": "electrical",
+      "kind": "agency",
+      "rating": 4.8,
+      "reviewCount": 311,
+      "jobs": 540,
+      "distanceKm": 3.4,
+      "priceFrom": 2500000,
+      "responseRate": 97,
+      "repliesIn": "~10 min",
+      "memberSince": "April 2020",
+      "areas": "Lekki & Victoria Island",
+      "serviceArea": "Lekki, VI, Ikoyi",
+      "experienceYears": 5,
+      "hours": "Mon–Sat, 8 AM – 6 PM",
+      "nextAvailable": "today+1T10:00",
+      "availability": {
+        "today": 1,
+        "weekend": 1,
+        "week": 1,
+        "emergency": 1
+      },
+      "payment": "Escrow required",
+      "tag": {
+        "label": "Agency",
+        "tone": "primary"
+      }
+    },
+    {
+      "id": "voltpro-electric",
+      "name": "VoltPro Electric",
+      "shortName": "VoltPro",
+      "image": "asset:categories/electrical.jpg",
+      "verified": true,
+      "verifications": ["id"],
+      "verificationLabel": "ID verified",
+      "trade": "Electrician",
+      "category": "electrical",
+      "kind": "artisan",
+      "rating": 4.6,
+      "reviewCount": 140,
+      "jobs": 205,
+      "distanceKm": 2.7,
+      "priceFrom": 1000000,
+      "responseRate": 94,
+      "repliesIn": "~15 min",
+      "memberSince": "July 2021",
+      "areas": "Lekki & Victoria Island",
+      "serviceArea": "Lekki, VI, Ikoyi",
+      "experienceYears": 5,
+      "hours": "Mon–Sat, 8 AM – 6 PM",
+      "nextAvailable": "today+2T09:00",
+      "availability": {
+        "today": 0,
+        "weekend": 1,
+        "week": 1,
+        "emergency": 0
+      },
+      "payment": "Escrow or direct",
+      "tag": {
+        "label": "Next week",
+        "tone": "neutral"
+      }
+    },
+    {
+      "id": "sparkle-clean",
+      "name": "Sparkle Clean Co.",
+      "shortName": "Sparkle Clean",
+      "image": "asset:categories/cleaning.jpg",
+      "verified": true,
+      "verifications": ["cac", "background"],
+      "verificationLabel": "CAC + team vetted",
+      "trade": "Cleaning",
+      "category": "cleaning",
+      "kind": "agency",
+      "rating": 4.7,
+      "reviewCount": 502,
+      "jobs": 980,
+      "distanceKm": 1.6,
+      "priceFrom": 1200000,
+      "responseRate": 98,
+      "repliesIn": "~6 min",
+      "memberSince": "September 2019",
+      "areas": "Lekki & Victoria Island",
+      "serviceArea": "Lekki, VI, Ikoyi",
+      "experienceYears": 5,
+      "hours": "Mon–Sat, 8 AM – 6 PM",
+      "nextAvailable": "today+1T08:00",
+      "availability": {
+        "today": 1,
+        "weekend": 1,
+        "week": 1,
+        "emergency": 0
+      },
+      "payment": "Escrow required",
+      "tag": {
+        "label": "Agency",
+        "tone": "primary"
+      }
+    },
+    {
+      "id": "badmus-woodworks",
+      "name": "Badmus Woodworks",
+      "shortName": "Badmus",
+      "image": "asset:categories/carpentry.jpg",
+      "verified": true,
+      "verifications": ["cac"],
+      "verificationLabel": "CAC registered",
+      "trade": "Carpentry",
+      "category": "carpentry",
+      "kind": "sole-business",
+      "rating": 4.9,
+      "reviewCount": 86,
+      "jobs": 120,
+      "distanceKm": 4.0,
+      "priceFrom": 4000000,
+      "responseRate": 95,
+      "repliesIn": "~20 min",
+      "memberSince": "November 2021",
+      "areas": "Lekki & Victoria Island",
+      "serviceArea": "Lekki, VI, Ikoyi",
+      "experienceYears": 12,
+      "hours": "Mon–Sat, 8 AM – 6 PM",
+      "nextAvailable": "today+1T10:00",
+      "availability": {
+        "today": 1,
+        "weekend": 1,
+        "week": 1,
+        "emergency": 0
+      },
+      "payment": "Escrow or direct",
+      "tag": {
+        "label": "Available today",
+        "tone": "success"
+      }
+    },
+    {
+      "id": "coolbreeze-ac",
+      "name": "CoolBreeze AC Services",
+      "shortName": "CoolBreeze",
+      "image": "asset:categories/ac-appliances.jpg",
+      "verified": true,
+      "verifications": ["cac"],
+      "verificationLabel": "CAC registered",
+      "trade": "AC & appliances",
+      "category": "ac-appliances",
+      "kind": "sole-business",
+      "rating": 4.7,
+      "reviewCount": 205,
+      "jobs": 330,
+      "distanceKm": 3.1,
+      "priceFrom": 1500000,
+      "responseRate": 96,
+      "repliesIn": "~10 min",
+      "memberSince": "March 2020",
+      "areas": "Lekki & Victoria Island",
+      "serviceArea": "Lekki, VI, Ikoyi",
+      "experienceYears": 5,
+      "hours": "Mon–Sat, 8 AM – 6 PM",
+      "nextAvailable": "today+1T13:00",
+      "availability": {
+        "today": 1,
+        "weekend": 1,
+        "week": 1,
+        "emergency": 1
+      },
+      "payment": "Escrow required",
+      "tag": {
+        "label": "Available today",
+        "tone": "success"
+      }
+    },
+    {
+      "id": "colourpro-agency",
+      "name": "ColourPro Agency",
+      "shortName": "ColourPro",
+      "image": "asset:categories/painting.jpg",
+      "verified": true,
+      "verifications": ["cac", "background"],
+      "verificationLabel": "CAC + team vetted",
+      "trade": "Painting",
+      "category": "painting",
+      "kind": "agency",
+      "rating": 4.6,
+      "reviewCount": 120,
+      "jobs": 240,
+      "distanceKm": 5.5,
+      "priceFrom": 3500000,
+      "responseRate": 91,
+      "repliesIn": "~25 min",
+      "memberSince": "January 2021",
+      "areas": "Lekki & Victoria Island",
+      "serviceArea": "Lekki, VI, Ikoyi",
+      "experienceYears": 5,
+      "hours": "Mon–Sat, 8 AM – 6 PM",
+      "nextAvailable": "today+4T09:00",
+      "availability": {
+        "today": 0,
+        "weekend": 1,
+        "week": 1,
+        "emergency": 0
+      },
+      "payment": "Escrow required",
+      "tag": {
+        "label": "Agency",
+        "tone": "primary"
+      }
+    },
+    {
+      "id": "swift-movers",
+      "name": "Swift Movers",
+      "shortName": "Swift Movers",
+      "image": "asset:categories/moving-haulage.jpg",
+      "verified": true,
+      "verifications": ["cac"],
+      "verificationLabel": "CAC registered",
+      "trade": "Moving",
+      "category": "moving-haulage",
+      "kind": "agency",
+      "rating": 4.5,
+      "reviewCount": 98,
+      "jobs": 410,
+      "distanceKm": 7.2,
+      "priceFrom": 4500000,
+      "responseRate": 90,
+      "repliesIn": "~30 min",
+      "memberSince": "May 2020",
+      "areas": "Lekki & Victoria Island",
+      "serviceArea": "Lekki, VI, Ikoyi",
+      "experienceYears": 5,
+      "hours": "Mon–Sat, 8 AM – 6 PM",
+      "nextAvailable": "today+2T07:00",
+      "availability": {
+        "today": 0,
+        "weekend": 1,
+        "week": 1,
+        "emergency": 0
+      },
+      "payment": "Escrow required",
+      "tag": {
+        "label": "Agency",
+        "tone": "primary"
+      }
+    },
+    {
+      "id": "tilecraft-masonry",
+      "name": "TileCraft Masonry",
+      "shortName": "TileCraft",
+      "image": "asset:categories/painting.jpg",
+      "verified": true,
+      "verifications": ["cac"],
+      "verificationLabel": "CAC registered",
+      "trade": "Tiling",
+      "category": "tiling",
+      "kind": "sole-business",
+      "rating": 4.6,
+      "reviewCount": 64,
+      "jobs": 110,
+      "distanceKm": 4.2,
+      "priceFrom": 2000000,
+      "responseRate": 89,
+      "repliesIn": "~35 min",
+      "memberSince": "August 2022",
+      "areas": "Lekki & Victoria Island",
+      "serviceArea": "Lekki, VI, Ikoyi",
+      "experienceYears": 5,
+      "hours": "Mon–Sat, 8 AM – 6 PM",
+      "nextAvailable": "today+3T10:00",
+      "availability": {
+        "today": 0,
+        "weekend": 1,
+        "week": 1,
+        "emergency": 0
+      },
+      "payment": "Escrow or direct",
+      "tag": {
+        "label": "Next week",
+        "tone": "neutral"
+      }
+    }
+  ],
+  "reviews": {
+    "chidi-okeke": [
+      {
+        "id": "r1",
+        "author": "Kemi A.",
+        "stars": 5,
+        "ago": "2 days ago",
+        "text": "Fixed my bathroom leak in an hour. Clean, professional and showed me the old faulty part.",
+        "short": "Fixed my bathroom leak in an hour. Clean and professional.",
+        "photos": ["asset:categories/plumbing.jpg", "asset:landing/hero-home-visit.jpg"],
+        "daysAgo": 2
+      },
+      {
+        "id": "r2",
+        "author": "Dayo O.",
+        "stars": 5,
+        "ago": "1 week ago",
+        "text": "Fair price and explained everything. Arrived 10 minutes early.",
+        "short": "Fair price and explained everything. Will hire again.",
+        "photos": [],
+        "daysAgo": 7
+      },
+      {
+        "id": "r3",
+        "author": "Ifeoma N.",
+        "stars": 5,
+        "ago": "3 weeks ago",
+        "text": "Installed my water heater neatly. Escrow made me feel safe paying.",
+        "photos": [
+          "asset:categories/ac-appliances.jpg",
+          "asset:landing/explore-services-handshake.jpg"
+        ],
+        "daysAgo": 21
+      },
+      {
+        "id": "r4",
+        "author": "Segun T.",
+        "stars": 4,
+        "ago": "1 month ago",
+        "text": "Good work on the kitchen tap. Came a little late but called ahead.",
+        "photos": [],
+        "daysAgo": 30
+      },
+      {
+        "id": "r5",
+        "author": "Bola S.",
+        "stars": 5,
+        "ago": "2 months ago",
+        "text": "Unblocked our drain quickly and cleaned up after.",
+        "photos": ["asset:categories/cleaning.jpg"],
+        "daysAgo": 60
+      }
+    ]
+  },
+  "savedIds": [
+    "flowright-plumbing",
+    "aquafix-services",
+    "brightspark-electrical",
+    "sparkle-clean",
+    "badmus-woodworks"
+  ],
+  "bookingTriggers": {
+    "suggestsNewTime": "flowright-plumbing",
+    "declines": "aquafix-services",
+    "noReplyYet": "tunde-plumbing-works"
+  },
+  "profileDefaults": {
+    "about": "{name} offers {trade} services across {areas}, with {years} years’ experience. Every job starts with a clear initial quote, and a site visit confirms it before any work begins.",
+    "badges": {
+      "artisan": "Verified artisan",
+      "sole-business": "Verified business",
+      "agency": "Verified agency"
+    },
+    "portfolioCount": 12,
+    "portfolio": [
+      "asset:categories/plumbing.jpg",
+      "asset:landing/hero-home-visit.jpg",
+      "asset:categories/ac-appliances.jpg",
+      "asset:landing/explore-services-handshake.jpg",
+      "asset:categories/electrical.jpg",
+      "asset:categories/carpentry.jpg"
+    ],
+    "ratingShares": {
+      "5": 0.78,
+      "4": 0.16,
+      "3": 0.04,
+      "2": 0.01,
+      "1": 0.01
+    },
+    "reviews": [
+      {
+        "id": "g1",
+        "author": "Tola M.",
+        "stars": 5,
+        "ago": "4 days ago",
+        "daysAgo": 4,
+        "text": "Arrived on time, explained the work and left the place tidy.",
+        "photos": []
+      },
+      {
+        "id": "g2",
+        "author": "Ify C.",
+        "stars": 5,
+        "ago": "2 weeks ago",
+        "daysAgo": 14,
+        "text": "Clear quote and good communication from start to finish.",
+        "photos": ["asset:landing/hero-home-visit.jpg"]
+      },
+      {
+        "id": "g3",
+        "author": "Kunle R.",
+        "stars": 4,
+        "ago": "1 month ago",
+        "daysAgo": 30,
+        "text": "Good work. It took a little longer than planned.",
+        "photos": []
+      }
+    ]
+  }
+}

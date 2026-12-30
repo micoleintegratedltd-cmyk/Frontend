@@ -9,6 +9,7 @@ import { ROUTES } from '@/routes/paths';
 import { checkResetToken, resetPassword } from '@/services/authService';
 import { cn } from '@/utils/cn';
 import { hasErrors, passwordChecks, passwordStrength } from '@/utils/validation';
+import { errorMessage } from '@/utils/errors';
 
 // Indexed by strength score (0–4): Weak, Fair, Strong, Very strong.
 const BAR_COLOURS = ['', 'bg-danger', 'bg-primary', 'bg-success', 'bg-success'];
@@ -99,7 +100,7 @@ export default function ResetPasswordPage() {
     } catch (error) {
       if (error.data?.code === 'TOKEN_EXPIRED')
         navigate(ROUTES.resetPasswordExpired, { replace: true });
-      else setFailure(error.message);
+      else setFailure(errorMessage(error));
     } finally {
       setSubmitting(false);
     }

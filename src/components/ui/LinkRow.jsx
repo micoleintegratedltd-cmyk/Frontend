@@ -8,10 +8,14 @@ const TONES = {
   success: 'bg-success-soft text-success',
   warning: 'bg-warning-soft text-warning',
   danger: 'bg-danger-soft text-danger',
+  neutral: 'bg-surface text-muted',
 };
 
-const rowClass =
-  'flex items-center gap-3 rounded-lg border border-border bg-white px-4 py-3.5 sm:gap-4 sm:pr-6';
+const rowClass = (highlight) =>
+  cn(
+    'flex items-center gap-3 rounded-lg border px-4 py-3.5 sm:gap-4 sm:pr-6',
+    highlight ? 'border-primary/15 bg-primary-soft' : 'border-border bg-white',
+  );
 const linkClass =
   'transition-colors hover:bg-surface focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary';
 
@@ -25,6 +29,7 @@ export default function LinkRow({
   title,
   description,
   aside,
+  highlight = false,
   onClick,
   className,
 }) {
@@ -62,7 +67,7 @@ export default function LinkRow({
 
   if (to) {
     return (
-      <Link to={to} onClick={onClick} className={cn(rowClass, linkClass, className)}>
+      <Link to={to} onClick={onClick} className={cn(rowClass(highlight), linkClass, className)}>
         {content}
       </Link>
     );
@@ -74,11 +79,11 @@ export default function LinkRow({
         target="_blank"
         rel="noreferrer"
         onClick={onClick}
-        className={cn(rowClass, linkClass, className)}
+        className={cn(rowClass(highlight), linkClass, className)}
       >
         {content}
       </a>
     );
   }
-  return <div className={cn(rowClass, className)}>{content}</div>;
+  return <div className={cn(rowClass(highlight), className)}>{content}</div>;
 }

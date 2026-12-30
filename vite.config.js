@@ -16,8 +16,25 @@ export default defineConfig(({ mode }) => {
         '@': fileURLToPath(new URL('./src', import.meta.url)),
       },
     },
+    build: {
+      rolldownOptions: {
+        output: {
+          // Libraries change rarely: their own chunks stay cached between releases.
+          codeSplitting: {
+            groups: [
+              { name: 'react', test: /node_modules[\\/](react|react-dom|scheduler)[\\/]/ },
+              {
+                name: 'router',
+                test: /node_modules[\\/](react-router|cookie|set-cookie-parser)[\\/]/,
+              },
+              { name: 'http', test: /node_modules[\\/](axios|form-data|proxy-from-env)[\\/]/ },
+            ],
+          },
+        },
+      },
+    },
     server: proxyTarget
-      ? { proxy: { '/api': { target: proxyTarget, changeOrigin: true, secure: true } } }
+      ? { proxy: { '/api': { target: proxyTarget, changeOrigin: true, secure: true, ws: true } } }
       : undefined,
   };
 });

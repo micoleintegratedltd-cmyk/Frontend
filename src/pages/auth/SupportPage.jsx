@@ -9,6 +9,7 @@ import { ROUTES } from '@/routes/paths';
 import { sendMessage } from '@/services/supportService';
 import { cn } from '@/utils/cn';
 import { emailError, hasErrors } from '@/utils/validation';
+import { errorMessage } from '@/utils/errors';
 
 const TOPICS = ['I can’t log in', 'No verification code', 'Account locked', 'Something else'];
 
@@ -109,7 +110,7 @@ export default function SupportPage() {
     try {
       setTicket(await sendMessage(values));
     } catch (error) {
-      setFailure(error.message);
+      setFailure(errorMessage(error));
     } finally {
       setSubmitting(false);
     }

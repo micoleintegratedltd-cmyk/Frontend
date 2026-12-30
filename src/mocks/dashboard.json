@@ -1,0 +1,92 @@
+{
+  "_comment": "Mock-mode data for dashboardService.getDashboard. Dates are relative to today (see mockDates.js). Open disputes are filled in from disputes.json.",
+  "stats": {
+    "openProjects": {
+      "count": 2,
+      "providersAccepted": 5
+    },
+    "quotes": {
+      "count": 3,
+      "expiringToday": 1
+    },
+    "bookings": {
+      "count": 1,
+      "next": "today+3T09:00"
+    },
+    "escrow": {
+      "amount": 8500000
+    }
+  },
+  "activeProjects": [
+    {
+      "id": "PRJ-4821",
+      "title": "Fix leaking kitchen sink",
+      "category": "Plumbing",
+      "area": "Lekki Phase 1",
+      "providerCount": 5,
+      "status": "providers-interested"
+    },
+    {
+      "id": "PRJ-4790",
+      "title": "Repaint 3-bedroom flat",
+      "category": "Painting",
+      "area": "Lekki Phase 1",
+      "providerCount": 2,
+      "status": "quote-pending",
+      "quoteId": "QT-77098"
+    }
+  ],
+  "upcomingBooking": {
+    "projectId": "PRJ-4821",
+    "status": "booked",
+    "startsAt": "today+3T09:00",
+    "provider": {
+      "name": "Chidi Okeke",
+      "trade": "Plumbing",
+      "avatar": "asset:providers/chidi-okeke.jpg"
+    }
+  },
+  "updates": [
+    {
+      "id": "upd-1",
+      "type": "quote",
+      "title": "New quote from Chidi Okeke",
+      "amount": 3200000,
+      "duration": "1 day",
+      "ago": "2m",
+      "quoteId": "QT-77120"
+    },
+    {
+      "id": "upd-2",
+      "type": "visit-requests",
+      "title": "3 providers want to visit for your sink repair",
+      "ago": "1h",
+      "projectId": "PRJ-4821"
+    }
+  ],
+  "recommended": [
+    {
+      "id": "chidi-okeke",
+      "name": "Chidi Okeke",
+      "verified": true,
+      "trade": "Plumber",
+      "type": "Artisan",
+      "rating": 4.9,
+      "reviewCount": 128,
+      "distanceKm": 2.1,
+      "image": "asset:providers/chidi-okeke.jpg"
+    },
+    {
+      "id": "brightspark-electrical",
+      "name": "BrightSpark Electrical",
+      "verified": true,
+      "trade": "Electrical",
+      "type": "Agency",
+      "rating": 4.8,
+      "reviewCount": 311,
+      "distanceKm": 3.4,
+      "image": "asset:providers/ngozi-adeyemi.jpg"
+    }
+  ],
+  "disputes": []
+}

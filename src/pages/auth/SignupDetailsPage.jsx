@@ -9,6 +9,7 @@ import { useSignupDraft } from '@/hooks/useSignupDraft';
 import { ROUTES } from '@/routes/paths';
 import { register } from '@/services/authService';
 import { emailError, hasErrors, phoneError } from '@/utils/validation';
+import { errorMessage } from '@/utils/errors';
 
 function validate(values) {
   let password = '';
@@ -52,7 +53,7 @@ export default function SignupDetailsPage() {
       update({ fullName, email, phone });
       navigate(ROUTES.signupVerify);
     } catch (error) {
-      if (error.data?.code === 'EMAIL_TAKEN') setErrors({ email: error.message });
+      if (error.data?.code === 'EMAIL_TAKEN') setErrors({ email: errorMessage(error) });
       else if (error.errors?.length) {
         // The API's field errors ({ path, message }) go under their fields.
         const fieldErrors = {};
@@ -60,8 +61,8 @@ export default function SignupDetailsPage() {
           fieldErrors[path] = fieldErrors[path] ? `${fieldErrors[path]} ${message}` : message;
         });
         setErrors(fieldErrors);
-        setFailure(error.message);
-      } else setFailure(error.message);
+        setFailure(errorMessage(error));
+      } else setFailure(errorMessage(error));
     } finally {
       setSubmitting(false);
     }

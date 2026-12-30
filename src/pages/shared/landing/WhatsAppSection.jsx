@@ -30,13 +30,13 @@ export default function WhatsAppSection() {
 
   return (
     <section className="px-5 pt-12 pb-16 sm:px-10 lg:pt-18 lg:pb-22">
-      <div className="mx-auto flex w-full max-w-312 flex-col items-center gap-10 rounded-xl border border-whatsapp/30 bg-whatsapp/10 p-6 sm:p-10 lg:flex-row lg:gap-14 lg:px-16 lg:py-14">
+      <div className="mx-auto flex w-full max-w-312 flex-col items-center gap-10 rounded-xl border border-whatsapp/30 bg-white bg-linear-to-r from-whatsapp/10 to-whatsapp/10 p-6 sm:p-10 lg:flex-row lg:gap-14 lg:px-16 lg:py-14">
         <div className="flex flex-1 flex-col items-start">
           <p className="flex items-center gap-1.5 rounded-full bg-whatsapp px-3 py-1.5 text-eyebrow text-white uppercase">
             <MessageCircle className="size-4" aria-hidden="true" />
             New · AskMico on WhatsApp
           </p>
-          <h2 className="mt-5 text-3xl font-extrabold tracking-tight text-ink sm:text-headline">
+          <h2 className="mt-5 text-3xl font-extrabold tracking-tight text-ink sm:text-title">
             Set up your project on WhatsApp
           </h2>
           <p className="mt-4 text-lead">

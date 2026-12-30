@@ -1,0 +1,41 @@
+{
+  "_comment": "Mock-mode data for accountService. Profile, preferences, notifications and security start from the onboarding answers (onboarding.json); changes are kept in mock state under `account`.",
+  "user": {
+    "email": "amaka.eze@gmail.com",
+    "phoneMasked": "+234 803 ••• 4567",
+    "memberSince": "2026-11-02",
+    "verified": true
+  },
+  "paymentMethod": {
+    "brand": "Mastercard",
+    "last4": "4092"
+  },
+  "addresses": [
+    {
+      "id": "home",
+      "label": "Home",
+      "default": true,
+      "state": "lagos",
+      "city": "Lekki Phase 1",
+      "address": "Plot 14, Admiralty Way",
+      "landmark": "",
+      "coords": {
+        "lat": 6.4478,
+        "lng": 3.4723
+      }
+    },
+    {
+      "id": "work",
+      "label": "Work",
+      "default": false,
+      "state": "lagos",
+      "city": "Victoria Island",
+      "address": "12 Adeola Odeku Street",
+      "landmark": "Opposite Mega Plaza",
+      "coords": {
+        "lat": 6.4295,
+        "lng": 3.4219
+      }
+    }
+  ]
+}

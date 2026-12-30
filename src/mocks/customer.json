@@ -1,0 +1,20 @@
+{
+  "_comment": "Mock-mode data for dashboardService.getCustomerShell: the signed-in customer and account setup (unread counts come from getUnreadCounts).",
+  "user": {
+    "firstName": "Amaka",
+    "name": "Amaka Eze",
+    "roleLabel": "Customer",
+    "avatar": "asset:users/amaka-eze.jpg"
+  },
+  "setup": {
+    "complete": false,
+    "done": 2,
+    "total": 5,
+    "steps": [
+      { "id": "account", "label": "Account created and terms accepted", "done": true },
+      { "id": "location", "label": "Add your location", "done": false },
+      { "id": "phone", "label": "Verify your phone number", "done": false },
+      { "id": "notifications", "label": "Choose notifications (optional)", "done": false }
+    ]
+  }
+}

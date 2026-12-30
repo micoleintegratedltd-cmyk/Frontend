@@ -1,0 +1,85 @@
+{
+  "_comment": "Samples for notificationService. category: projects | quotes | bookings | payments (the filter tabs). icon: done | quote | providers | booking | escrow | review | dispute | report | transfer. target says where a click goes (notificationStore resolves it to the item's current screen). {workAt} comes from the quote, {completedAt} from the job. Paying, a job marked done, a dispute reply or a resolved report adds more.",
+  "notifications": [
+    {
+      "id": "N-1006",
+      "category": "projects",
+      "icon": "done",
+      "title": "Chidi marked your job as done",
+      "text": "Confirm completion to release escrow",
+      "at": "now-10m",
+      "unread": true,
+      "target": {
+        "type": "job-done",
+        "quoteId": "QT-77120"
+      }
+    },
+    {
+      "id": "N-1005",
+      "category": "quotes",
+      "icon": "quote",
+      "title": "Revised quote from Chidi Okeke",
+      "text": "₦25,000 · {workAt}",
+      "at": "now-1h",
+      "unread": true,
+      "target": {
+        "type": "quote",
+        "id": "QT-77120"
+      }
+    },
+    {
+      "id": "N-1004",
+      "category": "projects",
+      "icon": "providers",
+      "title": "3 providers accepted “Fix leaking kitchen sink”",
+      "text": "Compare their quotes",
+      "at": "now-2h",
+      "unread": true,
+      "target": {
+        "type": "project",
+        "id": "PRJ-4821"
+      }
+    },
+    {
+      "id": "N-1003",
+      "category": "bookings",
+      "icon": "booking",
+      "title": "Site visit booked",
+      "text": "#BK-55082 · Chidi Okeke",
+      "at": "today-1T16:00",
+      "unread": true,
+      "target": {
+        "type": "booking",
+        "id": "BK-55082",
+        "quoteId": "QT-77120"
+      }
+    },
+    {
+      "id": "N-1002",
+      "category": "payments",
+      "icon": "escrow",
+      "title": "Escrow funded",
+      "text": "₦32,000 held securely",
+      "at": "today-1T15:00",
+      "unread": false,
+      "target": {
+        "type": "payment",
+        "quoteId": "QT-77120",
+        "projectId": "PRJ-4821"
+      }
+    },
+    {
+      "id": "N-1001",
+      "category": "projects",
+      "icon": "review",
+      "title": "Rate your wardrobe job",
+      "text": "Badmus Woodworks · completed {completedAt}",
+      "at": "today-8T10:00",
+      "unread": false,
+      "target": {
+        "type": "review",
+        "jobId": "JB-79902"
+      }
+    }
+  ]
+}

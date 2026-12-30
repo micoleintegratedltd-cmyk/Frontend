@@ -10,6 +10,7 @@ import { useSignupDraft } from '@/hooks/useSignupDraft';
 import { ROUTES } from '@/routes/paths';
 import { resendOtp, verifyOtp } from '@/services/authService';
 import { formatTimer, maskEmail } from '@/utils/format';
+import { errorMessage } from '@/utils/errors';
 
 const CODE_LIFETIME = 10 * 60;
 const RESEND_COOLDOWN = 60;
@@ -47,8 +48,8 @@ export default function VerifyEmailPage() {
     } catch (error) {
       if (error.data?.code === 'INVALID_CODE') setStatus('error');
       else if (error.data?.code === 'CODE_EXPIRED')
-        setFormError(`${error.message} Use “Resend code” below.`);
-      else setFormError(error.message);
+        setFormError(`${errorMessage(error)} Use “Resend code” below.`);
+      else setFormError(errorMessage(error));
     } finally {
       setSubmitting(false);
     }
@@ -65,7 +66,7 @@ export default function VerifyEmailPage() {
       cooldown.start(RESEND_COOLDOWN);
       expiry.start(CODE_LIFETIME);
     } catch (error) {
-      setFormError(error.message);
+      setFormError(errorMessage(error));
     } finally {
       setResending(false);
     }

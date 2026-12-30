@@ -1,0 +1,287 @@
+{
+  "_comment": "Mock-mode data for projectService. Dates are relative to today (see mockDates.js). PRJ-4900 has no providers (the better-match panel). Projects with providerIds take their providers from providers.json; requestedFrom marks a direct request.",
+  "options": {
+    "categories": [
+      { "value": "plumbing", "label": "Plumbing" },
+      { "value": "electrical", "label": "Electrical" },
+      { "value": "cleaning", "label": "Cleaning" },
+      { "value": "ac-appliances", "label": "AC & appliances" },
+      { "value": "carpentry", "label": "Carpentry" },
+      { "value": "painting", "label": "Painting" },
+      { "value": "beauty-wellness", "label": "Beauty & wellness" },
+      { "value": "moving-haulage", "label": "Moving & haulage" }
+    ],
+    "voiceLanguages": [
+      { "value": "english", "label": "English" },
+      { "value": "pidgin", "label": "Pidgin" },
+      { "value": "yoruba", "label": "Yoruba" },
+      { "value": "igbo", "label": "Igbo" },
+      { "value": "hausa", "label": "Hausa" }
+    ],
+    "addresses": [
+      {
+        "value": "home",
+        "label": "Plot 14, Admiralty Way, Lekki Phase 1",
+        "area": "Lekki Phase 1, Lagos"
+      },
+      {
+        "value": "office",
+        "label": "12 Adeola Odeku Street, Victoria Island",
+        "area": "Victoria Island, Lagos"
+      }
+    ],
+    "times": [
+      { "value": "morning", "label": "Morning (8 AM – 12 PM)", "short": "Morning" },
+      { "value": "afternoon", "label": "Afternoon (12 PM – 4 PM)", "short": "Afternoon" },
+      { "value": "evening", "label": "Evening (4 PM – 7 PM)", "short": "Evening" },
+      { "value": "any", "label": "Any time", "short": "Any time" }
+    ],
+    "budgets": [
+      { "value": "quote", "label": "Let providers quote" },
+      { "value": "under-20k", "label": "Under ₦20k" },
+      { "value": "20k-50k", "label": "₦20k – ₦50k" },
+      { "value": "50k-100k", "label": "₦50k – ₦100k" },
+      { "value": "over-100k", "label": "Above ₦100k" }
+    ],
+    "defaults": {
+      "voiceLanguage": "pidgin",
+      "address": "home",
+      "time": "morning",
+      "budget": "20k-50k"
+    }
+  },
+  "voiceResult": {
+    "transcript": "Abeg, the pipe for my kitchen sink dey leak since last week. Water don soak the cabinet. I want person wey fit come this Saturday…",
+    "details": {
+      "category": "plumbing",
+      "title": "Fix leaking kitchen sink pipe",
+      "description": "The kitchen sink pipe has been leaking since last week and water has soaked the cabinet. Needs a plumber who can come this Saturday.",
+      "address": "home",
+      "date": "today+3",
+      "budget": null
+    }
+  },
+  "providerBatches": [
+    [
+      {
+        "id": "chidi-okeke",
+        "name": "Chidi Okeke",
+        "kind": "Individual artisan",
+        "distanceKm": 2.1,
+        "quote": "Quote pending",
+        "rating": 4.9,
+        "jobs": 128,
+        "trust": "ID verified",
+        "visitAt": "today+1T10:00",
+        "approach": "Replace trap and seal pipe",
+        "approachDetail": "1 day · 3-month warranty",
+        "action": "book"
+      },
+      {
+        "id": "flowright-plumbing",
+        "name": "FlowRight Plumbing",
+        "kind": "Sole business",
+        "distanceKm": 3.0,
+        "quote": "Quote pending",
+        "rating": 4.8,
+        "jobs": 210,
+        "trust": "CAC registered",
+        "visitAt": "today+1T14:00",
+        "approach": "Full sink plumbing check",
+        "approachDetail": "1 day · 6-month warranty",
+        "action": "book"
+      },
+      {
+        "id": "aquafix-services",
+        "name": "AquaFix Services",
+        "kind": "Agency",
+        "distanceKm": 5.2,
+        "quote": "Quote pending",
+        "rating": 4.7,
+        "jobs": 540,
+        "trust": "Escrow required",
+        "visitAt": "today+2T09:00",
+        "approach": "2-person team, new fittings",
+        "approachDetail": "Same day · 12-month warranty",
+        "action": "book"
+      },
+      {
+        "id": "tunde-plumbing-works",
+        "name": "Tunde Plumbing Works",
+        "kind": "Individual artisan",
+        "distanceKm": 4.4,
+        "quote": "Quote pending",
+        "rating": 4.5,
+        "jobs": 41,
+        "trust": "ID verified",
+        "visitAt": "today+5T10:00",
+        "approach": "Seal leak only",
+        "approachDetail": "Half day · no warranty",
+        "action": "profile"
+      }
+    ],
+    [
+      {
+        "id": "pipemasters-lekki",
+        "name": "PipeMasters Lekki",
+        "kind": "Sole business",
+        "distanceKm": 1.8,
+        "quote": "Quote pending",
+        "rating": 4.6,
+        "jobs": 96,
+        "trust": "CAC registered",
+        "visitAt": "today+2T11:00",
+        "approach": "Replace trap and waste pipe",
+        "approachDetail": "1 day · 3-month warranty",
+        "action": "book"
+      },
+      {
+        "id": "emeka-nwosu",
+        "name": "Emeka Nwosu",
+        "kind": "Individual artisan",
+        "distanceKm": 3.6,
+        "quote": "Quote pending",
+        "rating": 4.8,
+        "jobs": 73,
+        "trust": "ID verified",
+        "visitAt": "today+1T16:00",
+        "approach": "Reseal joints, check cabinet damage",
+        "approachDetail": "Half day · 3-month warranty",
+        "action": "book"
+      },
+      {
+        "id": "homefix-pros",
+        "name": "HomeFix Pros",
+        "kind": "Agency",
+        "distanceKm": 6.1,
+        "quote": "Quote pending",
+        "rating": 4.4,
+        "jobs": 388,
+        "trust": "Escrow required",
+        "visitAt": "today+3T08:00",
+        "approach": "Plumber and carpenter visit",
+        "approachDetail": "1 day · 6-month warranty",
+        "action": "book"
+      },
+      {
+        "id": "bayo-pipes",
+        "name": "Bayo Pipes & Fittings",
+        "kind": "Sole business",
+        "distanceKm": 4.9,
+        "quote": "Quote pending",
+        "rating": 4.3,
+        "jobs": 52,
+        "trust": "ID verified",
+        "visitAt": "today+6T12:00",
+        "approach": "Seal leak, replace trap if needed",
+        "approachDetail": "Half day · 1-month warranty",
+        "action": "profile"
+      }
+    ]
+  ],
+  "projects": [
+    {
+      "id": "PRJ-4821",
+      "title": "Fix leaking kitchen sink",
+      "status": "providers-interested",
+      "postedAgo": "2 hours ago",
+      "category": "plumbing",
+      "description": "The pipe under my kitchen sink leaks whenever the tap runs. The cabinet base is getting wet. I’d like it fixed and the trap replaced if needed.",
+      "address": "home",
+      "date": "today+3",
+      "time": "morning",
+      "budget": "20k-50k",
+      "attachments": { "photos": 3, "videos": 0, "documents": 0, "voiceNotes": 1 },
+      "matchCount": 4,
+      "quotesSoFar": 3,
+      "batch": 0
+    },
+    {
+      "id": "PRJ-4790",
+      "title": "Repaint 3-bedroom flat",
+      "status": "quote-pending",
+      "postedAgo": "3 days ago",
+      "category": "painting",
+      "description": "Repaint the walls and ceilings of a 3-bedroom flat. Paint to be supplied by the provider.",
+      "address": "home",
+      "date": "today+10",
+      "time": "any",
+      "budget": "over-100k",
+      "attachments": { "photos": 2, "videos": 0, "documents": 0, "voiceNotes": 0 },
+      "matchCount": 4,
+      "quotesSoFar": 2,
+      "batch": null,
+      "providerIds": ["colourpro-agency"]
+    },
+    {
+      "id": "PRJ-4815",
+      "title": "Deep clean before guests arrive",
+      "status": "quote-pending",
+      "postedAgo": "5 hours ago",
+      "category": "cleaning",
+      "description": "Deep cleaning for a 2-bedroom flat, including the kitchen and both bathrooms.",
+      "address": "home",
+      "date": "today+2",
+      "time": "morning",
+      "budget": "20k-50k",
+      "attachments": { "photos": 0, "videos": 0, "documents": 0, "voiceNotes": 0 },
+      "matchCount": 4,
+      "quotesSoFar": 0,
+      "batch": null,
+      "providerIds": ["sparkle-clean"],
+      "requestedFrom": "Sparkle Clean Co."
+    },
+    {
+      "id": "PRJ-4768",
+      "title": "Inverter not charging",
+      "status": "quote-pending",
+      "postedAgo": "4 days ago",
+      "category": "electrical",
+      "description": "The inverter stopped charging the batteries after a power surge. It needs to be checked and repaired.",
+      "address": "home",
+      "date": "today+4",
+      "time": "any",
+      "budget": "50k-100k",
+      "attachments": { "photos": 1, "videos": 0, "documents": 0, "voiceNotes": 0 },
+      "matchCount": 4,
+      "quotesSoFar": 1,
+      "batch": null,
+      "providerIds": ["brightspark-electrical"],
+      "requestedFrom": "BrightSpark Electrical"
+    },
+    {
+      "id": "PRJ-4702",
+      "title": "Build a fitted wardrobe",
+      "status": "quote-pending",
+      "postedAgo": "1 week ago",
+      "category": "carpentry",
+      "description": "A fitted wardrobe with three doors for the main bedroom, floor to ceiling.",
+      "address": "home",
+      "date": "today+6",
+      "time": "morning",
+      "budget": "over-100k",
+      "attachments": { "photos": 2, "videos": 0, "documents": 1, "voiceNotes": 0 },
+      "matchCount": 4,
+      "quotesSoFar": 1,
+      "batch": null,
+      "providerIds": ["badmus-woodworks"],
+      "requestedFrom": "Badmus Woodworks"
+    },
+    {
+      "id": "PRJ-4900",
+      "title": "Install CCTV cameras",
+      "status": "finding-providers",
+      "postedAgo": "1 day ago",
+      "category": "electrical",
+      "description": "Install 4 outdoor CCTV cameras and a recorder for a duplex.",
+      "address": "home",
+      "date": "today+7",
+      "time": "morning",
+      "budget": "50k-100k",
+      "attachments": { "photos": 0, "videos": 0, "documents": 0, "voiceNotes": 0 },
+      "matchCount": 4,
+      "quotesSoFar": 0,
+      "batch": null
+    }
+  ]
+}

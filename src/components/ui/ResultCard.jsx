@@ -17,7 +17,7 @@ export default function ResultCard({
       className="mx-auto mt-2 flex w-full max-w-140 flex-col items-center gap-5 p-6 text-center sm:mt-6"
     >
       <IconBadge icon={icon} tone={tone} round />
-      <h1 className="text-3xl">{title}</h1>
+      <h1 className="text-result">{title}</h1>
       <p className="text-lead">{children}</p>
       {details ??
         (items && (
